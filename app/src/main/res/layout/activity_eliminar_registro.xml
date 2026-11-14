@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
+<LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="@color/x_white" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" android:layout_width="56dp" android:layout_height="match_parent" android:src="@drawable/x_back" android:tint="@color/x_green" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Eliminar registro" /></LinearLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Eliminar ruta" />
+    <TextView android:id="@+id/lblConfirmar" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnEliminar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Eliminar ruta" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnCancelar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Cancelar" />
+</LinearLayout></ScrollView>
+</LinearLayout>

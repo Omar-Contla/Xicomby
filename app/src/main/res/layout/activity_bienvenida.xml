@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="30dp">
+<ImageView android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/x_bus" android:padding="12dp" android:layout_marginBottom="16dp" android:background="@drawable/x_mint" android:contentDescription="Xicomby" />
+<TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Xicomby" />
+<TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Transporte colectivo en Xicotepec" />
+<com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Comenzar" />
+</LinearLayout></ScrollView>

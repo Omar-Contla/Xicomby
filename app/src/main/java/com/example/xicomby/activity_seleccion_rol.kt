@@ -1,0 +1,17 @@
+package com.example.xicomby
+
+import android.content.Intent
+import android.os.Bundle
+
+class activity_seleccion_rol : PantallaXicomby() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        cargarPantalla(R.layout.activity_seleccion_rol)
+        accion(R.id.btnPasajero) { seleccionar(Role.Passenger) }
+        accion(R.id.btnAdministrador) { seleccionar(Role.Admin) }
+    }
+
+    private fun seleccionar(rol: Role) {
+        startActivity(Intent(this, activity_login::class.java).putExtra("rol", rol.name))
+    }
+}

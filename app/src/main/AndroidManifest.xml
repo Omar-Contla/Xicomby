@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.Xicomby">
+        <activity android:name=".activity_bienvenida" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".activity_seleccion_rol" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_login" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_registro" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_recuperar_contrasena" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_detalle_ruta" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_mapa_ruta" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_horarios" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_nueva_ruta" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_editar_ruta" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_eliminar_registro" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_cerrar_sesion" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_paradas" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_nueva_parada" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_editar_parada" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_nuevo_horario" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_editar_horario" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity_buscar_ruta" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MenuPrincipal" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
+<LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="@color/x_white" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" android:layout_width="56dp" android:layout_height="match_parent" android:src="@drawable/x_back" android:tint="@color/x_green" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Recuperar contraseña" /></LinearLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Restablecer contraseña" />
+    <TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Usa el código que elegiste cuando creaste tu cuenta." />
+    <TextView android:id="@+id/lblRol" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <EditText android:id="@+id/txtUsuario" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Correo electrónico" android:inputType="textEmailAddress"  />
+    <EditText android:id="@+id/txtRecuperacion" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Código de recuperación" android:inputType="textPassword" android:saveEnabled="false" />
+    <EditText android:id="@+id/txtContrasena" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nueva contraseña" android:inputType="textPassword" android:saveEnabled="false" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnRecuperar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Cambiar contraseña" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/lblRegresarInicio" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Volver a inicio de sesión" />
+</LinearLayout></ScrollView>
+</LinearLayout>

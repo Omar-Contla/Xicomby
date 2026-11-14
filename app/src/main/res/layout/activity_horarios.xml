@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
+<LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="@color/x_white" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" android:layout_width="56dp" android:layout_height="match_parent" android:src="@drawable/x_back" android:tint="@color/x_green" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Horarios y frecuencias" /></LinearLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SERVICIO DE TRANSPORTE" />
+    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Elige una ruta" />
+    <Spinner android:id="@+id/selectorRutas" android:layout_width="match_parent" android:layout_height="52dp" android:contentDescription="Seleccionar ruta" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
+    <TextView android:id="@+id/lblRuta" style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
+    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Salidas programadas" />
+    <TextView android:id="@+id/lblPrimera" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/lblUltima" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/lblFrecuencia" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnDetalles" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Detalles de ruta" />
+</LinearLayout></ScrollView>
+</LinearLayout>
