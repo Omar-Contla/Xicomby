@@ -5,6 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 
 class AjustesFragment : Fragment() {
@@ -16,8 +18,20 @@ class AjustesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val usuario = menu.cuenta ?: return
-        view.findViewById<TextView>(R.id.lblNombre).text = usuario.name
-        view.findViewById<TextView>(R.id.lblCorreo).text = usuario.email
+        val campos = CamposPerfil(view.findViewById(R.id.camposPerfil))
+        campos.mostrar(usuario.perfil)
+        view.findViewById<View>(R.id.btnGuardarPerfil).setOnClickListener {
+            val cuentaActual = menu.cuenta ?: return@setOnClickListener
+            val perfil = campos.leer() ?: return@setOnClickListener
+            if (menu.db.updateProfile(cuentaActual.id, perfil)) {
+                menu.db.account(cuentaActual.id)?.let { campos.mostrar(it.perfil) }
+                view.requestFocus()
+                WindowCompat.getInsetsController(menu.window, view).hide(WindowInsetsCompat.Type.ime())
+                menu.mensaje(getString(R.string.perfil_guardado))
+            } else {
+                campos.indicarCorreoOcupado()
+            }
+        }
         view.findViewById<View>(R.id.btnCerrarSesion).setOnClickListener { menu.ir(activity_cerrar_sesion::class.java) }
         if (usuario.role == Role.Admin) {
             val rutas = menu.db.routes()

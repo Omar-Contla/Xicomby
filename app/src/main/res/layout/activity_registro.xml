@@ -5,8 +5,7 @@
     <ImageView android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/x_bus" android:padding="12dp" android:layout_marginBottom="16dp" android:background="@drawable/x_mint" android:contentDescription="Xicomby" />
     <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crea tu cuenta" />
     <TextView android:id="@+id/lblRol" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <EditText android:id="@+id/txtNombre" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nombre completo" android:inputType="textPersonName"  />
-    <EditText android:id="@+id/txtUsuario" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Correo electrónico" android:inputType="textEmailAddress"  />
+    <include layout="@layout/campos_perfil" />
     <EditText android:id="@+id/txtContrasena" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Contraseña" android:inputType="textPassword" android:saveEnabled="false" />
     <EditText android:id="@+id/txtRecuperacion" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Código de recuperación" android:inputType="textPassword" android:saveEnabled="false" />
     <TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Guarda un código de recuperación de al menos 8 caracteres, distinto de tu contraseña." />

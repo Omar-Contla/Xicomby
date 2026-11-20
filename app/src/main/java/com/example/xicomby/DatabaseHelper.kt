@@ -11,7 +11,7 @@ import java.util.Locale
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
-internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xicomby.db", null, 1) {
+internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xicomby.db", null, 2) {
     override fun onConfigure(db: SQLiteDatabase) {
         db.setForeignKeyConstraintsEnabled(true)
     }
@@ -21,6 +21,8 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
             CREATE TABLE accounts (
                 id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL,
                 role TEXT NOT NULL, password TEXT NOT NULL, recovery TEXT NOT NULL,
+                surnames TEXT NOT NULL DEFAULT '',
+                address TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '',
                 UNIQUE(email, role)
             )
         """.trimIndent())
@@ -49,12 +51,16 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
         routes.forEach { db.insertOrThrow("routes", null, it.values()) }
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE accounts ADD COLUMN surnames TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE accounts ADD COLUMN address TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE accounts ADD COLUMN phone TEXT NOT NULL DEFAULT ''")
+        }
+    }
 
-    fun register(name: String, email: String, role: Role, password: String, recovery: String): Boolean {
-        val values = ContentValues().apply {
-            put("name", name.trim())
-            put("email", email.trim().lowercase(Locale.ROOT))
+    fun register(profile: Perfil, role: Role, password: String, recovery: String): Boolean {
+        val values = profile.values().apply {
             put("role", role.name)
             put("password", hash(password))
             put("recovery", hash(recovery))
@@ -62,9 +68,28 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
         return writableDatabase.insertWithOnConflict("accounts", null, values, SQLiteDatabase.CONFLICT_IGNORE) != -1L
     }
 
-    fun account(id: Long): Account? =
-        readableDatabase.rawQuery("SELECT id, name, email, role FROM accounts WHERE id=?", arrayOf(id.toString()))
-            .use { if (it.moveToFirst()) Account(it.getLong(0), it.getString(1), it.getString(2), Role.valueOf(it.getString(3))) else null }
+    fun account(id: Long): Account? = readableDatabase.rawQuery(
+        "SELECT id, role, name, surnames, address, phone, email FROM accounts WHERE id=?",
+        arrayOf(id.toString())
+    ).use { cursor ->
+        if (!cursor.moveToFirst()) return null
+        val profile = Perfil(cursor.getString(2), cursor.getString(3), cursor.getString(4),
+            cursor.getString(5), cursor.getString(6))
+        Account(cursor.getLong(0), Role.valueOf(cursor.getString(1)), profile)
+    }
+
+    fun updateProfile(accountId: Long, profile: Perfil): Boolean =
+        writableDatabase.updateWithOnConflict(
+            "accounts", profile.values(), "id=?", arrayOf(accountId.toString()), SQLiteDatabase.CONFLICT_IGNORE
+        ) == 1
+
+    private fun Perfil.values() = ContentValues().apply {
+        put("name", nombre.trim())
+        put("surnames", apellidos.trim())
+        put("address", direccion.trim())
+        put("phone", telefono.trim())
+        put("email", correo.trim().lowercase(Locale.ROOT))
+    }
 
     fun login(email: String, role: Role, password: String): Account? {
         val credentials = credential(email, role, recovery = false) ?: return null

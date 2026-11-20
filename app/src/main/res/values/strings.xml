@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Xicomby</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellidos">Apellidos</string>
+    <string name="perfil_direccion">Dirección</string>
+    <string name="perfil_telefono">Teléfono</string>
+    <string name="perfil_correo">Correo electrónico</string>
+    <string name="perfil_guardar">Guardar cambios</string>
+    <string name="perfil_guardado">Perfil actualizado.</string>
+    <string name="perfil_error_nombre">Escribe tu nombre.</string>
+    <string name="perfil_error_correo">Escribe un correo válido.</string>
+    <string name="perfil_correo_ocupado">Ya existe una cuenta con este correo y rol.</string>
 </resources>
