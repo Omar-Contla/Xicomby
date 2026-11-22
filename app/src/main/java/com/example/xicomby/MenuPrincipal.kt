@@ -12,7 +12,7 @@ class MenuPrincipal : PantallaXicomby() {
         cargarPantalla(R.layout.activity_menu_principal)
         val usuario = cuenta ?: run { volverAlInicio(); return }
         navigation = findViewById(R.id.bottom_navigation)
-        val admin = usuario.role == Role.Admin
+        val admin = usuario.rol == Personal.ADMINISTRADOR
         navigation.inflateMenu(if (admin) R.menu.bottom_nav_admin else R.menu.bottom_nav_menu)
         navigation.setOnItemSelectedListener { item ->
             mostrarSeccion(item.itemId)
@@ -25,17 +25,13 @@ class MenuPrincipal : PantallaXicomby() {
         if (::navigation.isInitialized) navigation.selectedItemId = itemId
     }
 
-    fun buscarRuta(query: String) {
-        navigation.menu.findItem(R.id.nav_rutas).isChecked = true
-        mostrar(RutasFragment.conBusqueda(query))
-    }
-
     private fun mostrarSeccion(itemId: Int) {
         val fragment = when (itemId) {
-            R.id.nav_rutas -> RutasFragment()
+            R.id.nav_rutas, R.id.nav_gestion -> RutasFragment()
             R.id.nav_favoritos -> FavoritosFragment()
             R.id.nav_ajustes -> AjustesFragment()
-            R.id.nav_gestion -> GestionFragment()
+            R.id.nav_paradas -> ParadasFragment()
+            R.id.nav_horarios -> HorariosFragment()
             else -> HomeFragment()
         }
         mostrar(fragment)

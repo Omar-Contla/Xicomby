@@ -11,4 +11,5 @@ internal data class TransitRoute(
 ) {
     val headway get() = if (frequency.isBlank()) "Frecuencia por confirmar" else "Cada $frequency min"
     val service get() = if (first.isBlank() || last.isBlank()) "Horario por confirmar" else "$first–$last"
+    val tieneHorario get() = frequency.isNotBlank() || first.isNotBlank() || last.isNotBlank()
 }

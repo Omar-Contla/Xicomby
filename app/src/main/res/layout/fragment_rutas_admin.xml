@@ -19,17 +19,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingBottom="0dp"
-            android:text="XICOMBY ADMIN" />
+            android:text="@string/gestion_marca" />
     </LinearLayout>
-    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Panel de gestión" />
+    <TextView android:id="@+id/lblTituloGestion" style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gestion_panel" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
     <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Operación de red" />
     <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>
     <com.google.android.material.button.MaterialButton android:id="@+id/btnNuevaRuta" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Registrar nueva ruta" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnBuscarRutas" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false" android:text="Abrir búsqueda" />
-    <EditText android:id="@+id/txtBuscar" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Buscar ruta" android:inputType="text"  />
-    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rutas registradas" />
+    <EditText android:id="@+id/txtBuscar" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/gestion_buscar_ruta" android:importantForAutofill="no" android:inputType="text"  />
+    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gestion_rutas_registradas" />
     <TextView android:id="@+id/lblVacio" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/listaRutas" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
 </LinearLayout></ScrollView>

@@ -28,15 +28,22 @@ open class PantallaXicomby : AppCompatActivity() {
         findViewById<android.view.View>(R.id.btnRegresar)?.setOnClickListener { finish() }
     }
 
-    internal val cuenta get() = db.account(preferences.getLong("session", -1))
-    internal val rol get() = if (intent.getStringExtra("rol") == Role.Admin.name) Role.Admin else Role.Passenger
+    internal val cuenta get() = db.obtenerPersonal(preferences.getLong("session", -1))
+    internal val rol get() = if (intent.getStringExtra("rol") == Personal.ADMINISTRADOR) {
+        Personal.ADMINISTRADOR
+    } else {
+        Personal.PASAJERO
+    }
+    internal val etiquetaRol get() = getString(
+        if (rol == Personal.ADMINISTRADOR) R.string.rol_administrador else R.string.rol_pasajero
+    )
     internal val clave get() = intent.getStringExtra("ruta").orEmpty()
 
     internal fun ir(destino: Class<*>, ruta: String? = null) {
-        startActivity(Intent(this, destino).putExtra("rol", rol.name).putExtra("ruta", ruta))
+        startActivity(Intent(this, destino).putExtra("rol", rol).putExtra("ruta", ruta))
     }
 
-    internal fun iniciarSesion(account: Account) {
+    internal fun iniciarSesion(account: Personal) {
         preferences.edit().putLong("session", account.id).apply()
         abrirMenu()
     }

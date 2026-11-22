@@ -8,7 +8,7 @@ class activity_login : PantallaXicomby() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cargarPantalla(R.layout.activity_login)
-        mostrar(R.id.lblRol, rol.label)
+        mostrar(R.id.lblRol, etiquetaRol)
         accion(R.id.lblCrearCuenta) { ir(activity_registro::class.java) }
         accion(R.id.lblOlvideContrasena) { ir(activity_recuperar_contrasena::class.java) }
         accion(R.id.btnIngresar) {

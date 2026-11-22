@@ -8,15 +8,20 @@ import androidx.fragment.app.Fragment
 abstract class CatalogoFragment(layout: Int) : Fragment(layout) {
     internal val menu get() = requireActivity() as MenuPrincipal
 
-    internal fun mostrarRutas(root: View, rutas: List<TransitRoute>, gestion: Boolean = false, actualizar: () -> Unit) {
+    internal fun mostrarRutas(
+        root: View,
+        rutas: List<TransitRoute>,
+        actualizar: () -> Unit
+    ) {
         val cuenta = menu.cuenta ?: return
         val favoritos = menu.db.favorites(cuenta)
         val adapter = RutasAdapter(
             rutas, favoritos,
             detalle = { ruta ->
-                menu.ir(if (gestion) activity_editar_ruta::class.java else activity_detalle_ruta::class.java, ruta.code)
+                menu.ir(activity_detalle_ruta::class.java, ruta.code)
             },
-            favorito = if (gestion) null else { ruta ->
+            textoAccion = getString(R.string.ruta_detalles),
+            favorito = { ruta ->
                 menu.db.setFavorite(cuenta, ruta.code, ruta.code !in favoritos)
                 actualizar()
             }

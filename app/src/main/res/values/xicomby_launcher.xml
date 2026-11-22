@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="mipmap" name="xicomby_launcher">@mipmap/xicomby_launcher_legacy</item>
+</resources>

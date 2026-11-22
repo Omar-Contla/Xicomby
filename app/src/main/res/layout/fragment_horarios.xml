@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/x_logo"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            style="@style/Xicomby.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="0dp"
+            android:text="@string/gestion_marca" />
+    </LinearLayout>
+    <TextView android:id="@id/lblTituloGestion" style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gestion_horarios" />
+    <EditText android:id="@+id/txtBuscar" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/gestion_buscar_ruta" android:importantForAutofill="no" android:inputType="text"  />
+    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gestion_rutas_registradas" />
+    <TextView android:id="@+id/lblVacio" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/listaRutas" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
+</LinearLayout></ScrollView>

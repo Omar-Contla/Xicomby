@@ -9,7 +9,7 @@ class activity_paradas : PantallaXicomby() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cargarPantalla(R.layout.activity_paradas)
-        if (cuenta?.role != Role.Admin) { finish(); return }
+        if (cuenta?.rol != Personal.ADMINISTRADOR) { finish(); return }
         findViewById<RecyclerView>(R.id.listaParadasAdmin).layoutManager = LinearLayoutManager(this)
         accion(R.id.btnNuevaParada) { ir(activity_nueva_parada::class.java, clave) }
     }

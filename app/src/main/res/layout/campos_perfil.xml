@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/camposPerfil"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView
+        style="@style/Xicomby.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@id/txtNombre"
+        android:text="@string/perfil_nombre" />
+
+    <EditText
+        android:id="@+id/txtNombre"
+        style="@style/Xicomby.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPersonName"
+        android:maxLines="1" />
+
+    <TextView
+        style="@style/Xicomby.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@id/txtApellidos"
+        android:text="@string/perfil_apellidos" />
+
+    <EditText
+        android:id="@+id/txtApellidos"
+        style="@style/Xicomby.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPersonName"
+        android:maxLines="1" />
+
+    <TextView
+        style="@style/Xicomby.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@id/txtDireccion"
+        android:text="@string/perfil_direccion" />
+
+    <EditText
+        android:id="@+id/txtDireccion"
+        style="@style/Xicomby.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPostalAddress"
+        android:maxLines="1" />
+
+    <TextView
+        style="@style/Xicomby.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@id/txtTelefono"
+        android:text="@string/perfil_telefono" />
+
+    <EditText
+        android:id="@+id/txtTelefono"
+        style="@style/Xicomby.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="phone"
+        android:maxLines="1" />
+
+    <TextView
+        style="@style/Xicomby.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:labelFor="@id/txtUsuario"
+        android:text="@string/perfil_correo" />
+
+    <EditText
+        android:id="@+id/txtUsuario"
+        style="@style/Xicomby.Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textEmailAddress"
+        android:maxLines="1" />
+</LinearLayout>

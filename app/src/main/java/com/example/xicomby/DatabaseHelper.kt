@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import android.util.Base64
 import java.security.MessageDigest
 import java.security.SecureRandom
+import java.text.Normalizer
 import java.util.Locale
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
@@ -59,31 +60,60 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
         }
     }
 
-    fun register(profile: Perfil, role: Role, password: String, recovery: String): Boolean {
-        val values = profile.values().apply {
-            put("role", role.name)
+    fun registrarPersonal(
+        nombre: String,
+        apellidos: String,
+        direccion: String,
+        telefono: String,
+        correo: String,
+        rol: String,
+        password: String,
+        recovery: String
+    ): Boolean {
+        val values = datosPerfil(nombre, apellidos, direccion, telefono, correo).apply {
+            put("role", rol)
             put("password", hash(password))
             put("recovery", hash(recovery))
         }
         return writableDatabase.insertWithOnConflict("accounts", null, values, SQLiteDatabase.CONFLICT_IGNORE) != -1L
     }
 
-    fun account(id: Long): Account? = readableDatabase.rawQuery(
+    fun obtenerPersonal(id: Long): Personal? = readableDatabase.rawQuery(
         "SELECT id, role, name, surnames, address, phone, email FROM accounts WHERE id=?",
         arrayOf(id.toString())
     ).use { cursor ->
         if (!cursor.moveToFirst()) return null
-        val profile = Perfil(cursor.getString(2), cursor.getString(3), cursor.getString(4),
-            cursor.getString(5), cursor.getString(6))
-        Account(cursor.getLong(0), Role.valueOf(cursor.getString(1)), profile)
+        Personal(
+            id = cursor.getLong(0),
+            nombre = cursor.getString(2),
+            apellidos = cursor.getString(3),
+            direccion = cursor.getString(4),
+            telefono = cursor.getString(5),
+            correo = cursor.getString(6),
+            rol = cursor.getString(1)
+        )
     }
 
-    fun updateProfile(accountId: Long, profile: Perfil): Boolean =
+    fun actualizarPerfil(
+        id: Long,
+        nombre: String,
+        apellidos: String,
+        direccion: String,
+        telefono: String,
+        correo: String
+    ): Boolean =
         writableDatabase.updateWithOnConflict(
-            "accounts", profile.values(), "id=?", arrayOf(accountId.toString()), SQLiteDatabase.CONFLICT_IGNORE
+            "accounts", datosPerfil(nombre, apellidos, direccion, telefono, correo),
+            "id=?", arrayOf(id.toString()), SQLiteDatabase.CONFLICT_IGNORE
         ) == 1
 
-    private fun Perfil.values() = ContentValues().apply {
+    private fun datosPerfil(
+        nombre: String,
+        apellidos: String,
+        direccion: String,
+        telefono: String,
+        correo: String
+    ) = ContentValues().apply {
         put("name", nombre.trim())
         put("surnames", apellidos.trim())
         put("address", direccion.trim())
@@ -91,22 +121,22 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
         put("email", correo.trim().lowercase(Locale.ROOT))
     }
 
-    fun login(email: String, role: Role, password: String): Account? {
-        val credentials = credential(email, role, recovery = false) ?: return null
-        return if (matches(password, credentials.second)) account(credentials.first) else null
+    fun login(email: String, rol: String, password: String): Personal? {
+        val credentials = credential(email, rol, recovery = false) ?: return null
+        return if (matches(password, credentials.second)) obtenerPersonal(credentials.first) else null
     }
 
-    fun resetPassword(email: String, role: Role, recovery: String, newPassword: String): Boolean {
-        val credentials = credential(email, role, recovery = true) ?: return false
+    fun resetPassword(email: String, rol: String, recovery: String, newPassword: String): Boolean {
+        val credentials = credential(email, rol, recovery = true) ?: return false
         if (!matches(recovery, credentials.second)) return false
         return writableDatabase.update("accounts", ContentValues().apply { put("password", hash(newPassword)) },
             "id=?", arrayOf(credentials.first.toString())) == 1
     }
 
-    private fun credential(email: String, role: Role, recovery: Boolean): Pair<Long, String>? {
+    private fun credential(email: String, rol: String, recovery: Boolean): Pair<Long, String>? {
         val column = if (recovery) "recovery" else "password"
         return readableDatabase.rawQuery("SELECT id, $column FROM accounts WHERE email=? AND role=?",
-            arrayOf(email.trim().lowercase(Locale.ROOT), role.name)).use {
+            arrayOf(email.trim().lowercase(Locale.ROOT), rol)).use {
             if (it.moveToFirst()) it.getLong(0) to it.getString(1) else null
         }
     }
@@ -121,27 +151,72 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
             }
         }
 
-    fun saveRoute(account: Account, route: TransitRoute, originalCode: String?): Boolean {
-        check(account.role == Role.Admin)
-        val db = writableDatabase
-        if (originalCode == null) {
-            return db.insertWithOnConflict("routes", null, route.values(), SQLiteDatabase.CONFLICT_IGNORE) != -1L
+    fun buscarRutas(busqueda: String, rutas: List<TransitRoute> = routes()): List<TransitRoute> {
+        val consulta = normalizarBusqueda(busqueda.trim())
+        if (consulta.isEmpty()) return rutas
+        return rutas.filter { ruta ->
+            consulta in normalizarBusqueda(ruta.code) ||
+                consulta in normalizarBusqueda(ruta.title) ||
+                ruta.stops.any { consulta in normalizarBusqueda(it) }
         }
-        require(originalCode == route.code)
-        return db.update("routes", route.values(), "code=?", arrayOf(originalCode)) == 1
     }
 
-    fun deleteRoute(account: Account, code: String) {
-        check(account.role == Role.Admin)
-        writableDatabase.delete("routes", "code=?", arrayOf(code))
+    private fun normalizarBusqueda(texto: String): String =
+        Normalizer.normalize(texto.lowercase(Locale.ROOT), Normalizer.Form.NFD)
+            .replace(ACENTOS, "")
+
+    fun createRoute(account: Personal, route: TransitRoute): Boolean {
+        check(account.rol == Personal.ADMINISTRADOR)
+        return writableDatabase.insertWithOnConflict(
+            "routes", null, route.values(), SQLiteDatabase.CONFLICT_IGNORE
+        ) != -1L
     }
 
-    fun favorites(account: Account): Set<String> =
+    fun updateRoute(account: Personal, original: TransitRoute, title: String, active: Boolean): Boolean {
+        check(account.rol == Personal.ADMINISTRADOR)
+        val values = ContentValues().apply {
+            put("title", title)
+            put("active", if (active) 1 else 0)
+        }
+        return writableDatabase.update(
+            "routes", values, "code=? AND title=? AND active=?",
+            arrayOf(original.code, original.title, if (original.active) "1" else "0")
+        ) == 1
+    }
+
+    fun updateStops(account: Personal, original: TransitRoute, stops: List<String>): Boolean {
+        check(account.rol == Personal.ADMINISTRADOR)
+        val values = ContentValues().apply { put("stops", stops.joinToString("\n")) }
+        return writableDatabase.update(
+            "routes", values, "code=? AND stops=?",
+            arrayOf(original.code, original.stops.joinToString("\n"))
+        ) == 1
+    }
+
+    fun updateSchedule(account: Personal, original: TransitRoute, cambios: TransitRoute): Boolean {
+        check(account.rol == Personal.ADMINISTRADOR)
+        val values = ContentValues().apply {
+            put("frequency", cambios.frequency)
+            put("first_departure", cambios.first)
+            put("last_departure", cambios.last)
+        }
+        return writableDatabase.update(
+            "routes", values, "code=? AND frequency=? AND first_departure=? AND last_departure=?",
+            arrayOf(original.code, original.frequency, original.first, original.last)
+        ) == 1
+    }
+
+    fun deleteRoute(account: Personal, code: String): Boolean {
+        check(account.rol == Personal.ADMINISTRADOR)
+        return writableDatabase.delete("routes", "code=?", arrayOf(code)) == 1
+    }
+
+    fun favorites(account: Personal): Set<String> =
         readableDatabase.rawQuery("SELECT route_code FROM favorites WHERE account_id=?", arrayOf(account.id.toString())).use { cursor ->
             buildSet { while (cursor.moveToNext()) add(cursor.getString(0)) }
         }
 
-    fun setFavorite(account: Account, code: String, favorite: Boolean) {
+    fun setFavorite(account: Personal, code: String, favorite: Boolean) {
         if (favorite) {
             writableDatabase.insertWithOnConflict("favorites", null, ContentValues().apply {
                 put("account_id", account.id)
@@ -163,6 +238,8 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
     }
 
     companion object {
+        private val ACENTOS = Regex("\\p{M}+")
+
         private fun hash(secret: String): String {
             val salt = ByteArray(16).also(SecureRandom()::nextBytes)
             return Base64.encodeToString(salt, Base64.NO_WRAP) + ":" +

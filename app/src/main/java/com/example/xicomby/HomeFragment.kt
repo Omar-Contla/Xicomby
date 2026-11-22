@@ -2,14 +2,23 @@ package com.example.xicomby
 
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
 
 class HomeFragment : CatalogoFragment(R.layout.fragment_home) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        view.findViewById<View>(R.id.btnBuscar).setOnClickListener {
-            menu.buscarRuta(view.findViewById<EditText>(R.id.txtBuscar).text.toString())
+        val buscador = view.findViewById<EditText>(R.id.txtBuscar)
+        fun buscar() {
+            menu.startActivity(activity_buscar_ruta.intent(menu, buscador.text.toString().trim()))
         }
+        view.findViewById<View>(R.id.btnBuscar).setOnClickListener { buscar() }
+        buscador.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId != EditorInfo.IME_ACTION_SEARCH) return@setOnEditorActionListener false
+            buscar()
+            true
+        }
+        view.findViewById<View>(R.id.btnVerTodas).setOnClickListener { menu.selectTab(R.id.nav_rutas) }
         view.findViewById<View>(R.id.btnHorarios).setOnClickListener { menu.ir(activity_horarios::class.java) }
     }
 

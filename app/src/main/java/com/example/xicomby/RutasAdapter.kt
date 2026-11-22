@@ -12,6 +12,7 @@ internal class RutasAdapter(
     private val rutas: List<TransitRoute>,
     private val favoritas: Set<String>,
     private val detalle: (TransitRoute) -> Unit,
+    private val textoAccion: String,
     private val favorito: ((TransitRoute) -> Unit)? = null
 ) : RecyclerView.Adapter<RutasAdapter.RutaViewHolder>() {
     class RutaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -32,7 +33,7 @@ internal class RutasAdapter(
         holder.clave.text = ruta.code
         holder.nombre.text = ruta.title
         holder.frecuencia.text = if (ruta.active) "En servicio · ${ruta.headway}" else "Fuera de servicio"
-        holder.detalles.text = if (favorito == null) "Gestionar ruta" else "Detalles de ruta"
+        holder.detalles.text = textoAccion
         holder.detalles.setOnClickListener { detalle(ruta) }
         val guardada = ruta.code in favoritas
         holder.corazon.isVisible = favorito != null
