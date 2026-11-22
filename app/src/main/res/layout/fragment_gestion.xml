@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="XICOMBY ADMIN" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/x_logo"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            style="@style/Xicomby.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="0dp"
+            android:text="XICOMBY ADMIN" />
+    </LinearLayout>
     <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Panel de gestión" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
     <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Operación de red" />

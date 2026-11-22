@@ -2,7 +2,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
 <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="@color/x_white" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" android:layout_width="56dp" android:layout_height="match_parent" android:src="@drawable/x_back" android:tint="@color/x_green" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Registro" /></LinearLayout>
 <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <ImageView android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/x_bus" android:padding="12dp" android:layout_marginBottom="16dp" android:background="@drawable/x_mint" android:contentDescription="Xicomby" />
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/x_logo"
+        android:importantForAccessibility="no" />
     <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crea tu cuenta" />
     <TextView android:id="@+id/lblRol" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
     <include layout="@layout/campos_perfil" />
