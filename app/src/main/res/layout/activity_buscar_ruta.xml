@@ -8,16 +8,15 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/x_white"
-        android:gravity="center_vertical"
+        android:layout_height="68dp"
+        style="@style/Xicomby.TopBar"
         android:orientation="horizontal">
 
         <ImageButton
             android:id="@+id/btnRegresar"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            style="@style/Xicomby.BackButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:contentDescription="@string/rutas_regresar"
             android:src="@drawable/x_back"
             app:tint="@color/x_green" />

@@ -14,7 +14,7 @@
         android:text="@string/perfil_guardar" />
 </LinearLayout>
     <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Preferencias" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnFavoritos" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Rutas favoritas" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnHorarios" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Horarios y frecuencias" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarSesion" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Cerrar sesión" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnFavoritos" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Rutas favoritas" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnHorarios" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Horarios y frecuencias" />
+    <com.google.android.material.button.MaterialButton style="@style/Xicomby.Button.Danger" android:id="@+id/btnCerrarSesion" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Cerrar sesión" />
 </LinearLayout></ScrollView>

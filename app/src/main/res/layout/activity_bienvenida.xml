@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="30dp">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/x_cream" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="24dp">
     <ImageView
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:layout_marginBottom="16dp"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_marginBottom="20dp"
         android:src="@drawable/x_logo"
         android:importantForAccessibility="no" />
-<TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Xicomby" />
-<TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Transporte colectivo en Xicotepec" />
-<com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Comenzar" />
+<TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Bienvenido a Xicomby" />
+<TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingBottom="16dp" android:text="Transporte colectivo en Xicotepec" />
+<TextView style="@style/Xicomby.Chip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="32dp" android:text="Rutas, paradas y horarios" />
+<com.google.android.material.button.MaterialButton android:id="@+id/btnComenzar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:textAllCaps="false" android:text="Comenzar" />
 </LinearLayout></ScrollView>

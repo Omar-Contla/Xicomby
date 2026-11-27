@@ -30,6 +30,7 @@ class RutasFragment : Fragment() {
         view.findViewById<RecyclerView>(R.id.listaRutas).layoutManager = LinearLayoutManager(requireContext())
         view.findViewById<EditText>(R.id.txtBuscar).doAfterTextChanged { actualizar() }
         view.findViewById<View>(R.id.btnNuevaRuta)?.setOnClickListener { menu.ir(activity_nueva_ruta::class.java) }
+        view.findViewById<View>(R.id.cardContadorParadas)?.setOnClickListener { menu.selectTab(R.id.nav_paradas) }
         view.findViewById<Spinner>(R.id.filtroRutas)?.apply {
             adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item,
                 listOf("Todas las rutas", "En servicio", "Favoritas"))
@@ -55,6 +56,9 @@ class RutasFragment : Fragment() {
             val registradas = menu.db.routes()
             root.findViewById<TextView>(R.id.lblEstado).text =
                 "${registradas.count(TransitRoute::active)} en servicio · ${registradas.size} registradas"
+            root.findViewById<TextView>(R.id.lblTotalActivas).text = menu.db.contarRutasActivas().toString()
+            root.findViewById<TextView>(R.id.lblTotalParadas).text = menu.db.contarParadas().toString()
+            root.findViewById<TextView>(R.id.lblTotalRutas).text = menu.db.contarRutas().toString()
             menu.db.buscarRutas(consulta, registradas)
         } else {
             val filtro = root.findViewById<Spinner>(R.id.filtroRutas).selectedItemPosition
@@ -68,7 +72,11 @@ class RutasFragment : Fragment() {
         }
 
         root.findViewById<TextView>(R.id.lblVacio).text =
-            if (rutas.isEmpty()) getString(R.string.rutas_sin_resultados) else ""
+            when {
+                rutas.isNotEmpty() -> ""
+                menu.db.contarRutas() == 0L -> getString(R.string.rutas_sin_registros)
+                else -> getString(R.string.rutas_sin_resultados)
+            }
         val destino = if (admin) activity_editar_ruta::class.java else activity_detalle_ruta::class.java
         root.findViewById<RecyclerView>(R.id.listaRutas).adapter = RutasAdapter(
             rutas, favoritas,

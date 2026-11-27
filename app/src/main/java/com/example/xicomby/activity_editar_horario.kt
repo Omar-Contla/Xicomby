@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.xicomby.activity_nuevo_horario.Companion.configurarSelectoresHorario
 
 class activity_editar_horario : AppCompatActivity() {
     private val eliminar = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -52,6 +53,7 @@ class activity_editar_horario : AppCompatActivity() {
         val ultima = findViewById<EditText>(R.id.txtLlegada)
         val error = findViewById<TextView>(R.id.lblError)
         findViewById<TextView>(R.id.lblRuta).text = ruta.title
+        configurarSelectoresHorario(frecuencia, primera, ultima)
         if (savedInstanceState == null) {
             frecuencia.setText(ruta.frequency)
             primera.setText(ruta.first)

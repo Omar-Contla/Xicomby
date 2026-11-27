@@ -8,9 +8,9 @@
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginEnd="8dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="10dp"
             android:src="@drawable/x_logo"
             android:importantForAccessibility="no" />
 
@@ -21,10 +21,27 @@
             android:paddingBottom="0dp"
             android:text="XICOMBY COLECTIVO" />
     </LinearLayout>
-    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hola, ¿a dónde vas hoy?" />
-    <TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Consulta colectivos y viaja seguro." />
+    <TextView android:id="@+id/lblSaludoInicio" style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inicio_saludo_generico" />
+    <TextView android:id="@+id/lblFechaInicio" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="¿A dónde vas hoy?" />
     <EditText android:id="@+id/txtBuscar" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Busca ruta, colonia o parada" android:inputType="text" android:imeOptions="actionSearch" />
     <com.google.android.material.button.MaterialButton android:id="@+id/btnBuscar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Buscar rutas" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="8dp" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/cardContadorRutas" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/x_card" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/lblTotalRutas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/x_green" android:textSize="24sp" android:textStyle="bold" android:text="0" />
+            <TextView style="@style/Xicomby.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingBottom="0dp" android:textSize="12sp" android:text="@string/inicio_contador_rutas" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cardContadorActivas" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:background="@drawable/x_card" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/lblTotalActivas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/x_green" android:textSize="24sp" android:textStyle="bold" android:text="0" />
+            <TextView style="@style/Xicomby.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingBottom="0dp" android:textSize="12sp" android:text="@string/inicio_contador_activas" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cardContadorFavoritas" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/x_card" android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/lblTotalFavoritas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/x_terracota" android:textSize="24sp" android:textStyle="bold" android:text="0" />
+            <TextView style="@style/Xicomby.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingBottom="0dp" android:textSize="12sp" android:text="@string/inicio_contador_favoritas" />
+        </LinearLayout>
+    </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -38,7 +55,7 @@
             android:text="Tus rutas habituales" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnVerTodas"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Xicomby.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
@@ -46,9 +63,21 @@
             android:textAllCaps="false" />
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/listaRutas" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnHorarios" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Horarios y frecuencias" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
-    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ESTADO DE RED" />
-    <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnHorarios" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Horarios y frecuencias" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView style="@style/Xicomby.Section" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/inicio_recientes_titulo" />
+        <TextView android:id="@+id/lblVerTodosInicio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center" android:paddingStart="8dp" android:paddingEnd="8dp" android:background="?attr/selectableItemBackground" android:textColor="@color/x_terracota" android:textStyle="bold" android:text="@string/inicio_ver_todos" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/contenedorRecientes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    <TextView android:id="@+id/lblSinRecientes" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inicio_recientes_vacio" android:visibility="gone" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:layout_marginTop="16dp" android:padding="20dp" android:background="@drawable/x_logo_fondo">
+    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/x_mint" android:text="ESTADO DE RED" />
+    <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Body" android:textColor="@color/x_white" android:layout_width="match_parent" android:layout_height="wrap_content" />
 </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
+        <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/inicio_consejo_titulo" />
+        <TextView android:id="@+id/lblConsejoInicio" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="0dp" android:textColor="@color/x_ink" />
+    </LinearLayout>
 </LinearLayout></ScrollView>

@@ -45,4 +45,28 @@
     <string name="perfil_error_nombre">Escribe tu nombre.</string>
     <string name="perfil_error_correo">Escribe un correo válido.</string>
     <string name="perfil_correo_ocupado">Ya existe una cuenta con este correo y rol.</string>
+    <string name="rutas_sin_registros">Todavía no hay rutas registradas.</string>
+    <string name="inicio_saludo_generico">¡Hola de nuevo!</string>
+    <string name="inicio_saludo">¡Hola, %1$s!</string>
+    <string name="inicio_contador_rutas">Rutas</string>
+    <string name="inicio_contador_activas">En servicio</string>
+    <string name="inicio_contador_favoritas">Favoritas</string>
+    <string name="inicio_contador_paradas">Paradas</string>
+    <string name="inicio_recientes_titulo">Servicio ahora</string>
+    <string name="inicio_recientes_vacio">Aquí aparecerán las rutas registradas.</string>
+    <string name="inicio_ver_todos">Ver todas</string>
+    <string name="inicio_consejo_titulo">Consejo del día</string>
+    <string name="inicio_error">No se pudo cargar el resumen de rutas.</string>
+    <plurals name="inicio_activas_total">
+        <item quantity="one">%1$d ruta en servicio de %2$d</item>
+        <item quantity="other">%1$d rutas en servicio de %2$d</item>
+    </plurals>
+    <string-array name="inicio_consejos">
+        <item>Espera la combi en paradas autorizadas y haz la parada con la mano.</item>
+        <item>Lleva cambio exacto para agilizar el ascenso.</item>
+        <item>Guarda tus rutas favoritas para verlas primero en Inicio.</item>
+        <item>Revisa la primera y la última salida antes de viajar.</item>
+        <item>Cede el asiento a personas mayores, embarazadas o con niños.</item>
+        <item>Consulta el mapa de la ruta para ubicar tu parada.</item>
+    </string-array>
 </resources>

@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Paleta tomada del diseño de Figma (pantallas 163:*) -->
+    <color name="x_cream">#FCF9F8</color>
+    <color name="x_white">#FFFFFF</color>
+    <color name="x_green">#00450D</color>
+    <color name="x_green_soft">#1B5E20</color>
+    <color name="x_mint">#ACF4A4</color>
+    <color name="x_on_mint">#002203</color>
+    <color name="x_ink">#1C1B1B</color>
+    <color name="x_muted">#41493E</color>
+    <color name="x_surface_high">#F0EDED</color>
+    <color name="x_outline">#C0C9BB</color>
+    <color name="x_outline_soft">#E5E2E1</color>
+    <color name="x_terracota">#974818</color>
+    <color name="x_error">#BA1A1A</color>
+    <color name="x_error_container">#FFDAD6</color>
 </resources>

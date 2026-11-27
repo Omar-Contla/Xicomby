@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
-<LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:background="@color/x_white" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" android:layout_width="56dp" android:layout_height="match_parent" android:src="@drawable/x_back" app:tint="@color/x_green" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Selección de rol" /></LinearLayout>
+<LinearLayout style="@style/Xicomby.TopBar" android:layout_width="match_parent" android:layout_height="68dp" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" style="@style/Xicomby.BackButton" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/x_back" app:tint="@color/x_green" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Selección de rol" /></LinearLayout>
 <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
     <ImageView
         android:layout_width="64dp"
@@ -18,7 +18,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
     <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Personal / Administrador" />
     <TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gestiona rutas y paradas en este dispositivo" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnAdministrador" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Entrar como administrador" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnAdministrador" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Entrar como administrador" />
 </LinearLayout>
 </LinearLayout></ScrollView>
 </LinearLayout>

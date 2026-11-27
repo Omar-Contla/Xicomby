@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.xicomby.activity_nuevo_horario.Companion.configurarSelectoresHorario
 import java.util.Locale
 
 class activity_nueva_ruta : AppCompatActivity() {
@@ -41,6 +42,7 @@ class activity_nueva_ruta : AppCompatActivity() {
         val campoUltima = findViewById<EditText>(R.id.txtLlegada)
         val servicio = findViewById<CompoundButton>(R.id.switchServicio)
         val error = findViewById<TextView>(R.id.lblError)
+        configurarSelectoresHorario(campoFrecuencia, campoPrimera, campoUltima)
         val formatoClave = Regex("[A-Z0-9][A-Z0-9-]{0,11}")
         val formatoHora = Regex("(?:[01][0-9]|2[0-3]):[0-5][0-9]")
         findViewById<View>(R.id.btnGuardar).setOnClickListener {

@@ -1,17 +1,48 @@
 <resources>
     <style name="Theme.Xicomby" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/x_green</item>
-        <item name="colorPrimaryVariant">@color/x_green</item>
-        <item name="colorSecondary">@color/x_green</item>
+        <item name="colorPrimaryVariant">@color/x_green_soft</item>
+        <item name="colorSecondary">@color/x_terracota</item>
+        <item name="colorSecondaryVariant">@color/x_terracota</item>
         <item name="colorOnPrimary">@color/x_white</item>
+        <item name="colorOnSecondary">@color/x_white</item>
+        <item name="colorSurface">@color/x_white</item>
+        <item name="colorOnSurface">@color/x_ink</item>
+        <item name="colorError">@color/x_error</item>
+        <item name="colorControlActivated">@color/x_green</item>
         <item name="android:windowBackground">@color/x_cream</item>
-        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@color/x_cream</item>
+        <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="shapeAppearanceSmallComponent">@style/Xicomby.Shape.Small</item>
+        <item name="materialButtonStyle">@style/Xicomby.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Xicomby.Button.Outlined</item>
+        <item name="switchStyle">@style/Xicomby.Switch</item>
+        <item name="bottomNavigationStyle">@style/Xicomby.BottomNav</item>
     </style>
+
     <style name="Xicomby" />
-    <style name="Xicomby.Title"><item name="android:textSize">29sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">12dp</item></style>
-    <style name="Xicomby.Section"><item name="android:textSize">17sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">5dp</item></style>
-    <style name="Xicomby.Label"><item name="android:textSize">13sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_green</item><item name="android:paddingBottom">7dp</item></style>
-    <style name="Xicomby.Body"><item name="android:textSize">14sp</item><item name="android:textColor">@color/x_muted</item><item name="android:paddingBottom">8dp</item></style>
-    <style name="Xicomby.Field" parent="Widget.AppCompat.EditText"><item name="android:background">@drawable/x_card</item><item name="android:padding">14dp</item><item name="android:minHeight">54dp</item><item name="android:layout_marginBottom">10dp</item><item name="android:textSize">16sp</item><item name="android:textColor">@color/x_ink</item><item name="android:textColorHint">@color/x_muted</item></style>
+
+    <!-- Tipografía. Figma usa Plus Jakarta Sans; se mantiene la sans del sistema para no agregar fuentes. -->
+    <style name="Xicomby.Title"><item name="android:textSize">26sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">6dp</item></style>
+    <style name="Xicomby.Section"><item name="android:textSize">18sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">6dp</item></style>
+    <style name="Xicomby.Label"><item name="android:textSize">12sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_terracota</item><item name="android:letterSpacing">0.06</item><item name="android:paddingBottom">6dp</item></style>
+    <style name="Xicomby.Body"><item name="android:textSize">14sp</item><item name="android:textColor">@color/x_muted</item><item name="android:lineSpacingExtra">2dp</item><item name="android:paddingBottom">8dp</item></style>
+    <style name="Xicomby.Field" parent="Widget.AppCompat.EditText"><item name="android:background">@drawable/x_card</item><item name="android:paddingStart">16dp</item><item name="android:paddingEnd">16dp</item><item name="android:paddingTop">14dp</item><item name="android:paddingBottom">14dp</item><item name="android:minHeight">52dp</item><item name="android:layout_marginBottom">12dp</item><item name="android:textSize">15sp</item><item name="android:textColor">@color/x_ink</item><item name="android:textColorHint">@color/x_muted</item></style>
+
+    <!-- Contenedores -->
+    <style name="Xicomby.TopBar"><item name="android:background">@color/x_cream</item><item name="android:paddingStart">12dp</item><item name="android:paddingEnd">16dp</item><item name="android:gravity">center_vertical</item></style>
+    <style name="Xicomby.BackButton"><item name="android:background">@drawable/x_card</item><item name="android:padding">10dp</item><item name="android:layout_marginEnd">12dp</item><item name="android:scaleType">centerInside</item></style>
+    <style name="Xicomby.Chip"><item name="android:background">@drawable/x_mint</item><item name="android:paddingStart">12dp</item><item name="android:paddingEnd">12dp</item><item name="android:paddingTop">5dp</item><item name="android:paddingBottom">5dp</item><item name="android:textSize">12sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_on_mint</item></style>
+
+    <!-- Botones -->
+    <style name="Xicomby.Shape.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent"><item name="cornerFamily">rounded</item><item name="cornerSize">12dp</item></style>
+    <style name="Xicomby.Button" parent="Widget.MaterialComponents.Button"><item name="backgroundTint">@color/x_green</item><item name="android:textColor">@color/x_white</item><item name="android:textSize">15sp</item><item name="android:textStyle">bold</item><item name="android:textAllCaps">false</item><item name="android:letterSpacing">0</item><item name="android:minHeight">52dp</item><item name="cornerRadius">12dp</item><item name="elevation">0dp</item></style>
+    <style name="Xicomby.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton"><item name="android:textColor">@color/x_green</item><item name="strokeColor">@color/x_outline</item><item name="strokeWidth">1dp</item><item name="backgroundTint">@color/x_white</item><item name="android:textSize">15sp</item><item name="android:textStyle">bold</item><item name="android:textAllCaps">false</item><item name="android:letterSpacing">0</item><item name="android:minHeight">52dp</item><item name="cornerRadius">12dp</item></style>
+    <style name="Xicomby.Button.Text" parent="Widget.MaterialComponents.Button.TextButton"><item name="android:textColor">@color/x_terracota</item><item name="android:textStyle">bold</item><item name="android:textAllCaps">false</item><item name="android:letterSpacing">0</item></style>
+    <style name="Xicomby.Button.Accent" parent="Xicomby.Button"><item name="backgroundTint">@color/x_terracota</item></style>
+    <style name="Xicomby.Button.Danger" parent="Xicomby.Button.Outlined"><item name="android:textColor">@color/x_error</item><item name="strokeColor">@color/x_error_container</item></style>
+
+    <style name="Xicomby.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch"><item name="useMaterialThemeColors">true</item><item name="android:textColor">@color/x_ink</item><item name="android:textSize">15sp</item></style>
+    <style name="Xicomby.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView"><item name="android:background">@color/x_white</item><item name="itemIconTint">@color/bottom_nav_item_color</item><item name="itemTextColor">@color/bottom_nav_item_color</item><item name="elevation">8dp</item></style>
 </resources>

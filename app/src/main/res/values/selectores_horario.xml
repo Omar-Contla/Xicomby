@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="horario_elegir_frecuencia">Selecciona la frecuencia (minutos)</string>
+    <string name="horario_otra_frecuencia">Otra frecuencia</string>
+    <string name="horario_escribir_frecuencia">Minutos entre salidas</string>
+    <string name="horario_elegir_salida">Primera salida</string>
+    <string name="horario_elegir_llegada">Última salida</string>
+    <string-array name="frecuencias_horario">
+        <item>5</item>
+        <item>8</item>
+        <item>10</item>
+        <item>12</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+    </string-array>
+</resources>

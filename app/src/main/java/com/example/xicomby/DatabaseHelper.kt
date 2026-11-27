@@ -2,6 +2,7 @@ package com.example.xicomby
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.util.Base64
@@ -210,6 +211,16 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
         check(account.rol == Personal.ADMINISTRADOR)
         return writableDatabase.delete("routes", "code=?", arrayOf(code)) == 1
     }
+
+    // Contadores para Inicio y el panel, igual que en ClinicaVeterinaria.
+    fun contarRutas(): Long = DatabaseUtils.queryNumEntries(readableDatabase, "routes")
+
+    fun contarRutasActivas(): Long = DatabaseUtils.queryNumEntries(readableDatabase, "routes", "active = 1")
+
+    fun contarFavoritas(account: Personal): Long =
+        DatabaseUtils.queryNumEntries(readableDatabase, "favorites", "account_id = ?", arrayOf(account.id.toString()))
+
+    fun contarParadas(): Long = routes().sumOf { it.stops.size }.toLong()
 
     fun favorites(account: Personal): Set<String> =
         readableDatabase.rawQuery("SELECT route_code FROM favorites WHERE account_id=?", arrayOf(account.id.toString())).use { cursor ->

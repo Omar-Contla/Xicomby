@@ -18,5 +18,5 @@
     <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
     <TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Los cambios se guardan en este dispositivo." />
 </LinearLayout>
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarSesion" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:minHeight="49dp" android:textAllCaps="false" android:text="Cerrar sesión" />
+    <com.google.android.material.button.MaterialButton style="@style/Xicomby.Button.Danger" android:id="@+id/btnCerrarSesion" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Cerrar sesión" />
 </LinearLayout></ScrollView>
