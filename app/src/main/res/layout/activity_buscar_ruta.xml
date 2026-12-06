@@ -56,7 +56,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/encabezado"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation">
+        app:layout_constraintBottom_toTopOf="@id/contenedor_navegacion">
         <EditText
             android:id="@+id/txtBuscar"
             style="@style/Xicomby.Field"
@@ -85,15 +85,11 @@
             android:clipToPadding="false"
             android:padding="20dp" />
     </LinearLayout>
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
+    <include
+        layout="@layout/navegacion_inferior"
+        android:id="@+id/contenedor_navegacion"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/x_white"
-        app:itemIconSize="22dp"
-        app:itemActiveIndicatorStyle="@style/Xicomby.NavIndicator"
-        app:itemHorizontalTranslationEnabled="false"
-        app:labelVisibilityMode="labeled"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

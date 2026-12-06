@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.ViewStub
 import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -25,8 +26,7 @@ class MenuPrincipal : AppCompatActivity() {
         db = DatabaseHelper(this)
         val usuario = cuenta ?: run { mostrarLogin(); return }
         administrador = usuario.rol == Personal.ADMINISTRADOR
-        barra = findViewById(R.id.bottom_navigation)
-        barra.inflateMenu(if (administrador) R.menu.bottom_nav_admin else R.menu.bottom_nav_menu)
+        barra = inflarBarraNavegacion(this, administrador)
         barra.setOnItemSelectedListener { item ->
             mostrarSeccion(item.itemId)
             true
@@ -116,8 +116,7 @@ class MenuPrincipal : AppCompatActivity() {
             seccion: Int,
             administrador: Boolean
         ) {
-            val barra = actividad.findViewById<BottomNavigationView>(R.id.bottom_navigation)
-            barra.inflateMenu(if (administrador) R.menu.bottom_nav_admin else R.menu.bottom_nav_menu)
+            val barra = inflarBarraNavegacion(actividad, administrador)
             barra.selectedItemId = seccion
             barra.setOnItemSelectedListener { item ->
                 volverASeccion(actividad, item.itemId)
@@ -130,6 +129,14 @@ class MenuPrincipal : AppCompatActivity() {
             configurarMenuOpciones(actividad, actividad.findViewById(R.id.btnMenu), administrador) {
                 volverASeccion(actividad, it)
             }
+        }
+
+        private fun inflarBarraNavegacion(
+            actividad: AppCompatActivity,
+            administrador: Boolean
+        ): BottomNavigationView {
+            val barraId = if (administrador) R.id.barra_administrador else R.id.barra_pasajero
+            return actividad.findViewById<ViewStub>(barraId).inflate() as BottomNavigationView
         }
 
         private fun configurarMenuOpciones(

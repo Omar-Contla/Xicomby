@@ -45,7 +45,16 @@
     <style name="Xicomby.Button.Danger" parent="Xicomby.Button.Outlined"><item name="android:textColor">@color/x_error</item><item name="strokeColor">@color/x_error_container</item></style>
 
     <style name="Xicomby.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch"><item name="useMaterialThemeColors">true</item><item name="android:textColor">@color/x_ink</item><item name="android:textSize">15sp</item></style>
-    <style name="Xicomby.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView"><item name="android:background">@color/x_white</item><item name="itemIconTint">@color/bottom_nav_item_color</item><item name="itemTextColor">@color/bottom_nav_item_color</item><item name="elevation">8dp</item></style>
+    <style name="Xicomby.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/x_white</item>
+        <item name="itemIconTint">@color/bottom_nav_item_color</item>
+        <item name="itemTextColor">@color/bottom_nav_item_color</item>
+        <item name="elevation">8dp</item>
+        <item name="itemIconSize">22dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Xicomby.NavIndicator</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
     <style name="Xicomby.TopTitle" parent="Xicomby.Section">
         <item name="android:textColor">@color/x_white</item>
         <item name="android:paddingBottom">0dp</item>
