@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="acceso_titulo">35sp</dimen>
+    <dimen name="acceso_logo">61dp</dimen>
+</resources>

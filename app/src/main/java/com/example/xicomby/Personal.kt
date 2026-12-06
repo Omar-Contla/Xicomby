@@ -14,3 +14,7 @@ internal class Personal(
         const val ADMINISTRADOR = "Admin"
     }
 }
+
+internal val Personal.iniciales: String
+    get() = listOf(nombre, apellidos).joinToString(" ").split(Regex("\\s+"))
+        .filter(String::isNotBlank).take(2).map { it.first().uppercaseChar() }.joinToString("")

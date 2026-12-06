@@ -1,22 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:focusableInTouchMode="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="XICOMBY ADMIN" />
-    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ajustes y configuración" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
-    <include layout="@layout/campos_perfil" />
-    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Administrador local" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnGuardarPerfil"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="49dp"
-        android:textAllCaps="false"
-        android:text="@string/perfil_guardar" />
-</LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
-    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Operación de red" />
-    <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Los cambios se guardan en este dispositivo." />
-</LinearLayout>
-    <com.google.android.material.button.MaterialButton style="@style/Xicomby.Button.Danger" android:id="@+id/btnCerrarSesion" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Cerrar sesión" />
-</LinearLayout></ScrollView>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/x_cream">
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/encabezado_principal"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:focusableInTouchMode="true"
+        android:id="@+id/contenido"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+            <TextView
+                style="@style/Xicomby.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ajustes" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/x_card">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tus datos" />
+                <include
+                    layout="@layout/campos_perfil" />
+                <TextView
+                    style="@style/Xicomby.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Administrador local" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="49dp"
+                    android:textAllCaps="false"
+                    android:text="@string/perfil_guardar" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/x_card">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Operación de red" />
+                <TextView
+                    android:id="@+id/lblEstado"
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Los cambios se guardan en este dispositivo." />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                style="@style/Xicomby.Button.Danger"
+                android:id="@+id/btnCerrarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="49dp"
+                android:textAllCaps="false"
+                android:text="Cerrar sesión" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

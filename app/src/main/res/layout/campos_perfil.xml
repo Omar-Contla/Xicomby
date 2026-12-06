@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
     <TextView
-        style="@style/Xicomby.Label"
+        style="@style/Xicomby.FormLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:labelFor="@id/txtNombre"
@@ -20,7 +20,7 @@
         android:maxLines="1" />
 
     <TextView
-        style="@style/Xicomby.Label"
+        style="@style/Xicomby.FormLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:labelFor="@id/txtApellidos"
@@ -35,7 +35,7 @@
         android:maxLines="1" />
 
     <TextView
-        style="@style/Xicomby.Label"
+        style="@style/Xicomby.FormLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:labelFor="@id/txtDireccion"
@@ -50,7 +50,7 @@
         android:maxLines="1" />
 
     <TextView
-        style="@style/Xicomby.Label"
+        style="@style/Xicomby.FormLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:labelFor="@id/txtTelefono"
@@ -65,7 +65,7 @@
         android:maxLines="1" />
 
     <TextView
-        style="@style/Xicomby.Label"
+        style="@style/Xicomby.FormLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:labelFor="@id/txtUsuario"

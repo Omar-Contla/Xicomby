@@ -5,26 +5,15 @@ import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class activity_nueva_parada : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_nueva_parada)
-        val contenido = findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(contenido) { view, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            val teclado = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.setPadding(barras.left, barras.top, barras.right, maxOf(barras.bottom, teclado.bottom))
-            WindowInsetsCompat.CONSUMED
-        }
-        findViewById<View>(R.id.btnRegresar).setOnClickListener { finish() }
+        prepararVentana()
 
-        val idCuenta = getSharedPreferences("xicomby", MODE_PRIVATE).getLong("session", -1)
+        val idCuenta = idCuentaActual
         val codigoRuta = intent.getStringExtra("ruta").orEmpty()
         val (administrador, ruta) = DatabaseHelper(this).use { db ->
             val usuario = db.obtenerPersonal(idCuenta)?.takeIf { it.rol == Personal.ADMINISTRADOR }
@@ -40,6 +29,8 @@ class activity_nueva_parada : AppCompatActivity() {
             }
             usuario to registro
         }
+
+        MenuPrincipal.configurarNavegacionFormulario(this, R.id.nav_paradas, administrador = true)
         val campoParada = findViewById<EditText>(R.id.txtParada)
         val error = findViewById<TextView>(R.id.lblError)
         findViewById<TextView>(R.id.lblRuta).text = ruta.title

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -13,17 +14,17 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
-class activity_buscar_ruta : PantallaXicomby() {
+class activity_buscar_ruta : AppCompatActivity() {
     private lateinit var lista: RecyclerView
     private lateinit var campo: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        cargarPantalla(R.layout.activity_buscar_ruta)
-        if (cuenta == null) {
-            volverAlInicio()
-            return
-        }
+        setContentView(R.layout.activity_buscar_ruta)
+        prepararVentana()
+        val usuario = cuentaActual() ?: run { mostrarLogin(); return }
+        val administrador = usuario.rol == Personal.ADMINISTRADOR
+        MenuPrincipal.configurarNavegacionFormulario(this, if (administrador) R.id.nav_gestion else R.id.nav_rutas, administrador)
         lista = findViewById(R.id.listaRutas)
         campo = findViewById(R.id.txtBuscar)
         lista.layoutManager = LinearLayoutManager(this)
@@ -46,13 +47,13 @@ class activity_buscar_ruta : PantallaXicomby() {
     }
 
     private fun cargarResultados() {
-        val rutas = db.buscarRutas(campo.text.toString())
+        val rutas = DatabaseHelper(this).use { it.buscarRutas(campo.text.toString()) }
         val vacio = findViewById<View>(R.id.lblVacio)
         vacio.isVisible = rutas.isEmpty()
         lista.adapter = RutasAdapter(
             rutas,
             emptySet(),
-            detalle = { ir(activity_detalle_ruta::class.java, it.code) },
+            detalle = { startActivity(Intent(this, activity_detalle_ruta::class.java).putExtra("ruta", it.code)) },
             textoAccion = getString(R.string.ruta_detalles)
         )
     }

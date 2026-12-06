@@ -1,21 +1,32 @@
 package com.example.xicomby
 
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.database.SQLException
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.FrameLayout
+import androidx.core.view.isVisible
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
-class HomeFragment : CatalogoFragment(R.layout.fragment_home) {
+class HomeFragment : Fragment(R.layout.fragment_home) {
+    private val menu get() = requireActivity() as MenuPrincipal
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        menu.configurarEncabezado(view)
+        view.findViewById<RecyclerView>(R.id.listaRutas).layoutManager = LinearLayoutManager(requireContext())
+        view.findViewById<RecyclerView>(R.id.listaRutasInicio).layoutManager = LinearLayoutManager(requireContext())
         val buscador = view.findViewById<EditText>(R.id.txtBuscar)
         fun buscar() {
             menu.startActivity(activity_buscar_ruta.intent(menu, buscador.text.toString().trim()))
@@ -26,8 +37,10 @@ class HomeFragment : CatalogoFragment(R.layout.fragment_home) {
             buscar()
             true
         }
-        view.findViewById<View>(R.id.btnVerTodas).setOnClickListener { menu.selectTab(R.id.nav_rutas) }
-        view.findViewById<View>(R.id.btnHorarios).setOnClickListener { menu.ir(activity_horarios::class.java) }
+        view.findViewById<View>(R.id.btnVerTodas).setOnClickListener { menu.selectTab(R.id.nav_favoritos) }
+        view.findViewById<View>(R.id.btnHorarios).setOnClickListener { menu.selectTab(R.id.nav_horarios) }
+        view.findViewById<View>(R.id.btnMapaInicio).setOnClickListener { startActivity(Intent(requireContext(), activity_mapa_ruta::class.java)) }
+        view.findViewById<View>(R.id.btnRecorridos).setOnClickListener { startActivity(Intent(requireContext(), activity_mapa_ruta::class.java)) }
 
         // Contadores y accesos como en el inicio de ClinicaVeterinaria.
         view.findViewById<View>(R.id.cardContadorRutas).setOnClickListener { menu.selectTab(R.id.nav_rutas) }
@@ -39,7 +52,7 @@ class HomeFragment : CatalogoFragment(R.layout.fragment_home) {
         val dia = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         view.findViewById<TextView>(R.id.lblConsejoInicio).text = consejos[dia % consejos.size]
 
-        val espanol = Locale("es", "MX")
+        val espanol = Locale.forLanguageTag("es-MX")
         val fecha = SimpleDateFormat("EEEE d 'de' MMMM", espanol).format(Date())
         view.findViewById<TextView>(R.id.lblFechaInicio).text = fecha.replaceFirstChar { it.titlecase(espanol) }
     }
@@ -68,8 +81,18 @@ class HomeFragment : CatalogoFragment(R.layout.fragment_home) {
             root.findViewById<TextView>(R.id.lblEstado).text =
                 resources.getQuantityString(R.plurals.inicio_activas_total, activas.size, activas.size, rutas.size)
 
-            val habituales = activas.filter { it.code in favoritas }.ifEmpty { activas.take(2) }
-            mostrarRutas(root, habituales, actualizar = ::actualizar)
+            val guardadas = rutas.filter { it.code in favoritas }.take(3)
+            val disponibles = activas.take(3)
+            root.findViewById<View>(R.id.lblFavoritasVacias).isVisible = guardadas.isEmpty()
+            root.findViewById<View>(R.id.lblSinRutasInicio).isVisible = disponibles.isEmpty()
+            root.findViewById<RecyclerView>(R.id.listaRutas).adapter =
+                menu.adaptadorPasajero(guardadas, usuario, favoritas, ::actualizar)
+            root.findViewById<RecyclerView>(R.id.listaRutasInicio).adapter =
+                menu.adaptadorPasajero(disponibles, usuario, favoritas, ::actualizar)
+            val destacada = activas.firstOrNull() ?: rutas.firstOrNull()
+            activity_mapa_ruta.mostrarMapa(
+                root.findViewById<FrameLayout>(R.id.mapaInicio), destacada?.stops.orEmpty(), numerado = false
+            )
             mostrarRecientes(root, rutas)
         } catch (_: SQLException) {
             root.findViewById<TextView>(R.id.lblEstado).setText(R.string.inicio_error)
@@ -99,7 +122,9 @@ class HomeFragment : CatalogoFragment(R.layout.fragment_home) {
                     ContextCompat.getColor(context, if (ruta.active) R.color.x_green else R.color.x_error)
                 )
             }
-            item.setOnClickListener { menu.ir(activity_detalle_ruta::class.java, ruta.code) }
+            item.setOnClickListener {
+                startActivity(Intent(requireContext(), activity_detalle_ruta::class.java).putExtra("ruta", ruta.code))
+            }
             contenedor.addView(item)
         }
     }

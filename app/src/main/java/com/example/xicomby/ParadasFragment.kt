@@ -1,5 +1,6 @@
 package com.example.xicomby
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -13,6 +14,7 @@ class ParadasFragment : Fragment(R.layout.fragment_paradas) {
     private val menu get() = requireActivity() as MenuPrincipal
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        menu.configurarEncabezado(view)
         view.findViewById<RecyclerView>(R.id.listaRutas).layoutManager = LinearLayoutManager(requireContext())
         view.findViewById<EditText>(R.id.txtBuscar).doAfterTextChanged { actualizar() }
     }
@@ -32,7 +34,7 @@ class ParadasFragment : Fragment(R.layout.fragment_paradas) {
             if (rutas.isEmpty()) getString(R.string.rutas_sin_resultados) else ""
         root.findViewById<RecyclerView>(R.id.listaRutas).adapter = RutasAdapter(
             rutas, emptySet(),
-            detalle = { ruta -> menu.ir(activity_paradas::class.java, ruta.code) },
+            detalle = { ruta -> startActivity(Intent(requireContext(), activity_paradas::class.java).putExtra("ruta", ruta.code)) },
             textoAccion = getString(R.string.gestion_abrir_paradas)
         )
     }

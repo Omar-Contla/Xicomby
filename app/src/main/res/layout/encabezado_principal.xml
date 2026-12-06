@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Xicomby.TopBar"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:id="@+id/encabezado">
+    <ImageView
+        android:layout_width="43dp"
+        android:layout_height="43dp"
+        android:src="@drawable/xicomby_logo_oficial"
+        android:id="@+id/marcaInicio"
+        android:contentDescription="Inicio de Xicomby" />
+    <TextView
+        android:id="@+id/marcaMenu"
+        style="@style/Xicomby.TopTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:text="Xicomby"
+        android:maxLines="1"
+        android:ellipsize="end" />
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp">
+        <TextView
+            android:id="@+id/btnPerfilMenu"
+            android:layout_width="37dp"
+            android:layout_height="37dp"
+            android:layout_gravity="center"
+            android:background="@drawable/x_avatar"
+            android:gravity="center"
+            android:textColor="@color/x_cafetal"
+            android:textStyle="bold"
+            android:importantForAccessibility="no" />
+        <ImageButton
+            android:id="@+id/accesoAjustesMenu"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Ajustes de tu cuenta" />
+    </FrameLayout>
+    <ImageButton
+        android:id="@+id/btnMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Menú de opciones"
+        android:src="@drawable/x_menu"
+        app:tint="@color/x_white" />
+</LinearLayout>

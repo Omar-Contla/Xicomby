@@ -69,4 +69,16 @@
         <item>Cede el asiento a personas mayores, embarazadas o con niños.</item>
         <item>Consulta el mapa de la ruta para ubicar tu parada.</item>
     </string-array>
+    <plurals name="rutas_disponibles">
+        <item quantity="one">%d ruta disponible</item>
+        <item quantity="other">%d rutas disponibles</item>
+    </plurals>
+    <plurals name="ruta_total_paradas">
+        <item quantity="one">%d parada</item>
+        <item quantity="other">%d paradas</item>
+    </plurals>
+    <plurals name="perfil_total_favoritas">
+        <item quantity="one">%d ruta favorita</item>
+        <item quantity="other">%d rutas favoritas</item>
+    </plurals>
 </resources>

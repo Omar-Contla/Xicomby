@@ -6,10 +6,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class activity_eliminar_registro : AppCompatActivity() {
     companion object {
@@ -24,20 +21,11 @@ class activity_eliminar_registro : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_eliminar_registro)
-
-        val contenido = findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(contenido) { vista, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            val teclado = insets.getInsets(WindowInsetsCompat.Type.ime())
-            vista.setPadding(barras.left, barras.top, barras.right, maxOf(barras.bottom, teclado.bottom))
-            WindowInsetsCompat.CONSUMED
-        }
-        findViewById<View>(R.id.btnRegresar).setOnClickListener { finish() }
+        prepararVentana()
         findViewById<View>(R.id.btnCancelar).setOnClickListener { finish() }
 
-        val idCuenta = getSharedPreferences("xicomby", MODE_PRIVATE).getLong("session", -1)
+        val idCuenta = idCuentaActual
         val codigo = intent.getStringExtra(EXTRA_RUTA).orEmpty()
         val (administrador, ruta) = DatabaseHelper(this).use { db ->
             val usuario = db.obtenerPersonal(idCuenta)?.takeIf { it.rol == Personal.ADMINISTRADOR }
@@ -53,6 +41,12 @@ class activity_eliminar_registro : AppCompatActivity() {
             }
             usuario to registro
         }
+
+        MenuPrincipal.configurarNavegacionFormulario(this, when (intent.getStringExtra(EXTRA_TIPO)) {
+            TIPO_PARADA -> R.id.nav_paradas
+            TIPO_HORARIO -> R.id.nav_horarios
+            else -> R.id.nav_gestion
+        }, administrador = true)
 
         val tipo = intent.getStringExtra(EXTRA_TIPO)
         val indice = intent.getIntExtra(EXTRA_INDICE, -1)

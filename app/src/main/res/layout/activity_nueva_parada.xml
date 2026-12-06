@@ -1,11 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
-<LinearLayout style="@style/Xicomby.TopBar" android:layout_width="match_parent" android:layout_height="68dp" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" style="@style/Xicomby.BackButton" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/x_back" app:tint="@color/x_green" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nueva parada" /></LinearLayout>
-<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Registrar parada" />
-    <TextView android:id="@+id/lblRuta" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <EditText android:id="@+id/txtParada" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nombre de la parada" android:inputType="text" />
-    <TextView android:id="@+id/lblError" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnGuardar" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false" android:text="Guardar parada" />
-</LinearLayout></ScrollView>
-</LinearLayout>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/x_cream">
+    <LinearLayout
+        style="@style/Xicomby.TopBar"
+        android:layout_width="0dp"
+        android:layout_height="62dp"
+        android:orientation="horizontal"
+        android:id="@+id/encabezado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <ImageButton
+            android:id="@+id/btnRegresar"
+            style="@style/Xicomby.BackButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/x_back"
+            app:tint="@color/x_white"
+            android:contentDescription="Regresar" />
+        <ImageView
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_marginEnd="9dp"
+            android:src="@drawable/xicomby_logo_oficial"
+            android:id="@+id/marcaInicio"
+            android:contentDescription="Inicio de Xicomby" />
+        <TextView
+            style="@style/Xicomby.TopTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Nueva parada"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end" />
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menú de opciones"
+            android:src="@drawable/x_menu"
+            app:tint="@color/x_white" />
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:id="@+id/contenido"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:padding="16dp">
+                <TextView
+                    style="@style/Xicomby.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Registrar parada" />
+                <TextView
+                    android:id="@+id/lblRuta"
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <EditText
+                    android:id="@+id/txtParada"
+                    style="@style/Xicomby.Field"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nombre de la parada"
+                    android:inputType="text" />
+                <TextView
+                    android:id="@+id/lblError"
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAllCaps="false"
+                    android:text="Guardar parada" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/x_white"
+        app:itemIconSize="22dp"
+        app:itemActiveIndicatorStyle="@style/Xicomby.NavIndicator"
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

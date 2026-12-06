@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+        <ImageView
+            android:layout_width="@dimen/acceso_logo"
+            android:layout_height="@dimen/acceso_logo"
+            android:src="@drawable/xicomby_logo_oficial"
+            android:importantForAccessibility="no" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="Xicotepec de Juárez, Puebla"
+            android:textColor="@color/x_maiz"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <TextView
+        style="@style/Xicomby.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tu combi en Xicotepec, siempre a la mano"
+        android:textColor="@color/x_white"
+        android:textSize="@dimen/acceso_titulo"
+        android:layout_marginTop="10dp"
+        android:includeFontPadding="false" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginTop="5dp">
+        <ImageView
+            android:layout_width="31dp"
+            android:layout_height="31dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/x_azulejo_rutas"
+            android:padding="6dp"
+            android:src="@drawable/x_route"
+            android:importantForAccessibility="no"
+            app:tint="@color/x_cafetal" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rutas, paradas y horarios de las combis"
+            android:textSize="15sp"
+            android:textColor="@color/x_white" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginTop="5dp">
+        <ImageView
+            android:layout_width="31dp"
+            android:layout_height="31dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/x_azulejo_favoritas"
+            android:padding="6dp"
+            android:src="@drawable/x_heart"
+            android:importantForAccessibility="no"
+            app:tint="@color/x_white" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Guarda tus rutas favoritas con un toque"
+            android:textSize="15sp"
+            android:textColor="@color/x_white" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginTop="5dp">
+        <ImageView
+            android:layout_width="31dp"
+            android:layout_height="31dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/x_azulejo_perfil"
+            android:padding="6dp"
+            android:src="@drawable/x_person"
+            android:importantForAccessibility="no"
+            app:tint="@color/x_white" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Consulta los datos de tu cuenta"
+            android:textSize="15sp"
+            android:textColor="@color/x_white" />
+    </LinearLayout>
+</LinearLayout>

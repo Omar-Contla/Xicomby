@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:id="@+id/mapaScroll">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:focusableInTouchMode="true">
+        <TextView
+            style="@style/Xicomby.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mapa y paradas" />
+        <TextView
+            style="@style/Xicomby.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Explora las paradas y los recorridos registrados." />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/x_card"
+            android:padding="18dp">
+            <TextView
+                style="@style/Xicomby.FormLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ruta" />
+            <Spinner
+                android:id="@+id/selectorRutas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:backgroundTint="@color/x_green"
+                android:paddingStart="8dp"
+                android:contentDescription="Seleccionar ruta" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/lblRuta"
+            style="@style/Xicomby.Section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" />
+        <FrameLayout
+            android:id="@+id/mapa"
+            android:layout_width="match_parent"
+            android:layout_height="286dp"
+            android:background="@drawable/x_card"
+            android:clipToOutline="true" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVerParadas"
+            style="@style/Xicomby.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ver paradas"
+            android:layout_marginTop="9dp" />
+        <LinearLayout
+            android:id="@+id/paradasPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"
+            android:padding="16dp"
+            android:background="@drawable/x_card">
+            <TextView
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Paradas" />
+            <LinearLayout
+                android:id="@+id/listaParadas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

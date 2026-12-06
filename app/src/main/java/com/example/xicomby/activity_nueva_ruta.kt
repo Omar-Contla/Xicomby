@@ -6,33 +6,24 @@ import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.example.xicomby.activity_nuevo_horario.Companion.configurarSelectoresHorario
 import java.util.Locale
 
 class activity_nueva_ruta : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_nueva_ruta)
-        val contenido = findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(contenido) { view, insets ->
-            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            val teclado = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.setPadding(barras.left, barras.top, barras.right, maxOf(barras.bottom, teclado.bottom))
-            WindowInsetsCompat.CONSUMED
-        }
-        findViewById<View>(R.id.btnRegresar).setOnClickListener { finish() }
+        prepararVentana()
 
-        val idCuenta = getSharedPreferences("xicomby", MODE_PRIVATE).getLong("session", -1)
+        val idCuenta = idCuentaActual
         val administrador = DatabaseHelper(this).use { it.obtenerPersonal(idCuenta) }
         if (administrador?.rol != Personal.ADMINISTRADOR) {
             finish()
             return
         }
+
+        MenuPrincipal.configurarNavegacionFormulario(this, R.id.nav_gestion, administrador = true)
 
         val campoClave = findViewById<EditText>(R.id.txtClave)
         val campoNombre = findViewById<EditText>(R.id.txtRuta)
@@ -68,7 +59,7 @@ class activity_nueva_ruta : AppCompatActivity() {
             val guardada = DatabaseHelper(this).use { it.createRoute(administrador, ruta) }
             if (guardada) {
                 Toast.makeText(this, "Ruta guardada.", Toast.LENGTH_SHORT).show()
-                finish()
+                MenuPrincipal.volverASeccion(this, R.id.nav_gestion)
             } else {
                 error.setText(R.string.ruta_clave_duplicada)
             }

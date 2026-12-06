@@ -1,10 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="XICOMBY COLECTIVO" />
-    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rutas" />
-    <EditText android:id="@+id/txtBuscar" style="@style/Xicomby.Field" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Buscar por ruta o parada" android:inputType="text"  />
-    <Spinner android:id="@+id/filtroRutas" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="Filtrar rutas" />
-    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Colectivos" />
-    <TextView android:id="@+id/lblVacio" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/listaRutas" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
-</LinearLayout></ScrollView>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/x_cream">
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/encabezado_principal"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout
+        android:id="@+id/filtrosListado"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        android:orientation="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado">
+        <TextView
+            style="@style/Xicomby.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Rutas de combis" />
+        <TextView
+            style="@style/Xicomby.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Busca por nombre de la ruta, clave o parada." />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/x_card"
+            android:padding="18dp">
+            <TextView
+                style="@style/Xicomby.FormLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombre de la ruta"
+                android:labelFor="@id/txtBuscar" />
+            <EditText
+                android:id="@+id/txtBuscar"
+                style="@style/Xicomby.Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:hint="Busca ruta o parada"
+                android:maxLines="1" />
+            <Spinner
+                android:id="@+id/filtroRutas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:backgroundTint="@color/x_green"
+                android:paddingStart="8dp"
+                android:contentDescription="Filtrar rutas" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/lblCantidadRutas"
+            style="@style/Xicomby.Section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="17dp"
+            android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/lblVacio"
+            style="@style/Xicomby.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listaRutas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filtrosListado"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,6 @@
 package com.example.xicomby
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
 import android.view.LayoutInflater
@@ -7,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -19,6 +21,7 @@ class AjustesFragment : Fragment() {
             container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        menu.configurarEncabezado(view)
         val usuario = menu.cuenta ?: return
         val nombre = view.findViewById<EditText>(R.id.txtNombre)
         val apellidos = view.findViewById<EditText>(R.id.txtApellidos)
@@ -32,6 +35,10 @@ class AjustesFragment : Fragment() {
             direccion.setText(personal.direccion)
             telefono.setText(personal.telefono)
             correo.setText(personal.correo)
+            view.findViewById<TextView>(R.id.inicialesPerfil)?.text = personal.iniciales
+            view.findViewById<TextView>(R.id.nombrePerfil)?.text =
+                listOf(personal.nombre, personal.apellidos).filter(String::isNotBlank).joinToString(" ")
+            view.findViewById<TextView>(R.id.correoPerfil)?.text = personal.correo
         }
 
         mostrarPerfil(usuario)
@@ -54,22 +61,27 @@ class AjustesFragment : Fragment() {
             )
             if (guardado) {
                 menu.db.obtenerPersonal(cuentaActual.id)?.let { mostrarPerfil(it) }
+                menu.actualizarPerfil()
                 view.requestFocus()
                 WindowCompat.getInsetsController(menu.window, view).hide(WindowInsetsCompat.Type.ime())
-                menu.mensaje(getString(R.string.perfil_guardado))
+                Toast.makeText(requireContext(), R.string.perfil_guardado, Toast.LENGTH_SHORT).show()
             } else {
                 correo.error = getString(R.string.perfil_correo_ocupado)
                 correo.requestFocus()
             }
         }
-        view.findViewById<View>(R.id.btnCerrarSesion).setOnClickListener { menu.ir(activity_cerrar_sesion::class.java) }
+        view.findViewById<View>(R.id.btnCerrarSesion).setOnClickListener { startActivity(Intent(requireContext(), activity_cerrar_sesion::class.java)) }
         if (usuario.rol == Personal.ADMINISTRADOR) {
             val rutas = menu.db.routes()
             view.findViewById<TextView>(R.id.lblEstado).text = "${rutas.count(TransitRoute::active)} rutas en servicio"
         } else {
             view.findViewById<TextView>(R.id.lblRol).setText(R.string.rol_pasajero)
-            view.findViewById<View>(R.id.btnFavoritos).setOnClickListener { menu.selectTab(R.id.nav_favoritos) }
-            view.findViewById<View>(R.id.btnHorarios).setOnClickListener { menu.ir(activity_horarios::class.java) }
+            val cantidad = menu.db.contarFavoritas(usuario).toInt()
+            view.findViewById<TextView>(R.id.btnFavoritos).apply {
+                text = resources.getQuantityString(R.plurals.perfil_total_favoritas, cantidad, cantidad)
+                setOnClickListener { menu.selectTab(R.id.nav_favoritos) }
+            }
+            view.findViewById<View>(R.id.btnHorarios).setOnClickListener { menu.selectTab(R.id.nav_horarios) }
         }
     }
 }

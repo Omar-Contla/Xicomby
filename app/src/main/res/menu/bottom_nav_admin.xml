@@ -1,6 +1,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/nav_home" android:icon="@drawable/x_home" android:title="Inicio" />
     <item android:id="@+id/nav_gestion" android:icon="@drawable/x_route" android:title="@string/gestion_rutas" />
     <item android:id="@+id/nav_paradas" android:icon="@drawable/x_stop" android:title="@string/ruta_paradas" />
     <item android:id="@+id/nav_horarios" android:icon="@drawable/x_schedule" android:title="@string/gestion_horarios" />
-    <item android:id="@id/nav_ajustes" android:icon="@drawable/x_person" android:title="Ajustes" />
+    <item android:id="@+id/nav_ajustes" android:icon="@drawable/x_person" android:title="Ajustes" />
 </menu>

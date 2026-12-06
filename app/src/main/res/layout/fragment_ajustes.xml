@@ -1,20 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:focusableInTouchMode="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="XICOMBY COLECTIVO" />
-    <TextView style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mi perfil" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
-    <include layout="@layout/campos_perfil" />
-    <TextView android:id="@+id/lblRol" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnGuardarPerfil"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="49dp"
-        android:textAllCaps="false"
-        android:text="@string/perfil_guardar" />
-</LinearLayout>
-    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Preferencias" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnFavoritos" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Rutas favoritas" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnHorarios" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Horarios y frecuencias" />
-    <com.google.android.material.button.MaterialButton style="@style/Xicomby.Button.Danger" android:id="@+id/btnCerrarSesion" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Cerrar sesión" />
-</LinearLayout></ScrollView>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/x_cream">
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/encabezado_principal"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:focusableInTouchMode="true"
+        android:id="@+id/contenido"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:focusableInTouchMode="true">
+            <TextView
+                style="@style/Xicomby.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ajustes" />
+            <TextView
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tu perfil y los datos de tu cuenta." />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:padding="18dp">
+                <TextView
+                    android:id="@+id/inicialesPerfil"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:layout_gravity="center_horizontal"
+                    android:gravity="center"
+                    android:background="@drawable/x_avatar"
+                    app:fontFamily="@font/big_shoulders_800"
+                    android:fontFamily="@font/big_shoulders_800"
+                    android:textColor="@color/x_cafetal"
+                    android:textSize="34sp"
+                    android:importantForAccessibility="no" />
+                <TextView
+                    android:id="@+id/nombrePerfil"
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_marginTop="10dp" />
+                <TextView
+                    android:id="@+id/correoPerfil"
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center" />
+                <TextView
+                    android:id="@+id/lblRol"
+                    style="@style/Xicomby.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFavoritos"
+                    style="@style/Xicomby.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tus rutas favoritas"
+                    app:icon="@drawable/x_heart" />
+            </LinearLayout>
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:padding="18dp">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tus datos"
+                    android:layout_marginBottom="10dp" />
+                <include
+                    layout="@layout/campos_perfil" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Guardar datos" />
+            </LinearLayout>
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:padding="18dp">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Preferencias" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHorarios"
+                    style="@style/Xicomby.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Horarios y frecuencias" />
+            </LinearLayout>
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:padding="18dp">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sesión" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCerrarSesion"
+                    style="@style/Xicomby.Button.Danger"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cerrar sesión" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

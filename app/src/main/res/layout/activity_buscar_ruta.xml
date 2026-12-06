@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/x_cream"
-    android:focusableInTouchMode="true"
-    android:orientation="vertical">
-
+    android:background="@color/x_cream">
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="68dp"
+        android:layout_width="0dp"
+        android:layout_height="62dp"
         style="@style/Xicomby.TopBar"
-        android:orientation="horizontal">
-
+        android:orientation="horizontal"
+        android:id="@+id/encabezado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
         <ImageButton
             android:id="@+id/btnRegresar"
             style="@style/Xicomby.BackButton"
@@ -19,43 +22,79 @@
             android:layout_height="44dp"
             android:contentDescription="@string/rutas_regresar"
             android:src="@drawable/x_back"
-            app:tint="@color/x_green" />
-
+            app:tint="@color/x_white" />
+        <ImageView
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_marginEnd="9dp"
+            android:src="@drawable/xicomby_logo_oficial"
+            android:id="@+id/marcaInicio"
+            android:contentDescription="Inicio de Xicomby" />
         <TextView
-            style="@style/Xicomby.Section"
+            style="@style/Xicomby.TopTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/rutas_resultados" />
+            android:text="@string/rutas_resultados"
+            android:maxLines="1"
+            android:ellipsize="end" />
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menú de opciones"
+            android:src="@drawable/x_menu"
+            app:tint="@color/x_white" />
     </LinearLayout>
-
-    <EditText
-        android:id="@+id/txtBuscar"
-        style="@style/Xicomby.Field"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="20dp"
-        android:hint="@string/rutas_buscar"
-        android:imeOptions="actionSearch"
-        android:inputType="text" />
-
-    <TextView
-        android:id="@+id/lblVacio"
-        style="@style/Xicomby.Body"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:text="@string/rutas_sin_resultados"
-        android:visibility="gone" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/listaRutas"
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:orientation="vertical"
+        android:focusableInTouchMode="true"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:padding="20dp" />
-</LinearLayout>
+        android:id="@+id/contenido"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation">
+        <EditText
+            android:id="@+id/txtBuscar"
+            style="@style/Xicomby.Field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="20dp"
+            android:hint="@string/rutas_buscar"
+            android:imeOptions="actionSearch"
+            android:inputType="text" />
+        <TextView
+            android:id="@+id/lblVacio"
+            style="@style/Xicomby.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:text="@string/rutas_sin_resultados"
+            android:visibility="gone" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaRutas"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:padding="20dp" />
+    </LinearLayout>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/x_white"
+        app:itemIconSize="22dp"
+        app:itemActiveIndicatorStyle="@style/Xicomby.NavIndicator"
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

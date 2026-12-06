@@ -1,20 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/x_cream">
-<LinearLayout style="@style/Xicomby.TopBar" android:layout_width="match_parent" android:layout_height="68dp" android:orientation="horizontal"><ImageButton android:id="@+id/btnRegresar" style="@style/Xicomby.BackButton" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/x_back" app:tint="@color/x_green" android:contentDescription="Regresar" /><TextView style="@style/Xicomby.Section" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Detalle de ruta" /></LinearLayout>
-<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView android:id="@+id/lblClave" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/lblRuta" style="@style/Xicomby.Title" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <FrameLayout android:id="@+id/mapa" android:layout_width="match_parent" android:layout_height="192dp" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
-    <TextView android:id="@+id/lblEstado" style="@style/Xicomby.Label" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/lblFrecuencia" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <TextView android:id="@+id/lblHorario" style="@style/Xicomby.Body" android:layout_width="match_parent" android:layout_height="wrap_content" />
-</LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/x_card">
-    <TextView style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Paradas del recorrido" />
-    <LinearLayout android:id="@+id/listaParadas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-</LinearLayout>
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnMapa" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="49dp" android:textAllCaps="false" android:text="Ver mapa de ruta" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnHorarios" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Xicomby.Button.Outlined" android:minHeight="49dp" android:textAllCaps="false" android:text="Horarios y frecuencias" />
-</LinearLayout></ScrollView>
-</LinearLayout>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/x_cream">
+    <LinearLayout
+        style="@style/Xicomby.TopBar"
+        android:layout_width="0dp"
+        android:layout_height="62dp"
+        android:id="@+id/encabezado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <ImageButton
+            android:id="@+id/btnRegresar"
+            style="@style/Xicomby.BackButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/x_back"
+            android:contentDescription="@string/rutas_regresar"
+            app:tint="@color/x_white" />
+        <ImageView
+            android:layout_width="37dp"
+            android:layout_height="37dp"
+            android:src="@drawable/xicomby_logo_oficial"
+            android:id="@+id/marcaInicio"
+            android:contentDescription="Inicio de Xicomby" />
+        <TextView
+            style="@style/Xicomby.TopTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:text="Detalle de ruta"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end" />
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menú de opciones"
+            android:src="@drawable/x_menu"
+            app:tint="@color/x_white" />
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:id="@+id/contenido"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:focusableInTouchMode="true">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/lblClave"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/x_route_sign"
+                    app:fontFamily="@font/big_shoulders_800"
+                    android:fontFamily="@font/big_shoulders_800"
+                    android:textColor="@color/x_white"
+                    android:textSize="20sp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="5dp" />
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+                <ImageButton
+                    android:id="@+id/btnFavorito"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/x_favorito"
+                    android:src="@drawable/x_heart"
+                    android:contentDescription="Guardar en favoritas" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/lblRuta"
+                style="@style/Xicomby.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:padding="18dp">
+                <TextView
+                    android:id="@+id/lblEstado"
+                    style="@style/Xicomby.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/lblFrecuencia"
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/lblHorario"
+                    style="@style/Xicomby.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <FrameLayout
+                android:id="@+id/mapa"
+                android:layout_width="match_parent"
+                android:layout_height="222dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/x_card"
+                android:clipToOutline="true" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ver mapa de ruta  →"
+                android:layout_marginTop="6dp"
+                app:icon="@drawable/x_map" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHorarios"
+                style="@style/Xicomby.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Horarios y frecuencias"
+                app:icon="@drawable/x_schedule" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/x_card"
+                android:layout_marginTop="12dp">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Paradas del recorrido" />
+                <LinearLayout
+                    android:id="@+id/listaParadas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/x_white"
+        app:itemIconSize="22dp"
+        app:itemActiveIndicatorStyle="@style/Xicomby.NavIndicator"
+        app:itemHorizontalTranslationEnabled="false"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

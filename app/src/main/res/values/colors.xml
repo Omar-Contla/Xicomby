@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Paleta tomada del diseño de Figma (pantallas 163:*) -->
-    <color name="x_cream">#FCF9F8</color>
+    <color name="x_cream">#EEF3EF</color>
     <color name="x_white">#FFFFFF</color>
-    <color name="x_green">#00450D</color>
-    <color name="x_green_soft">#1B5E20</color>
-    <color name="x_mint">#ACF4A4</color>
-    <color name="x_on_mint">#002203</color>
-    <color name="x_ink">#1C1B1B</color>
-    <color name="x_muted">#41493E</color>
-    <color name="x_surface_high">#F0EDED</color>
-    <color name="x_outline">#C0C9BB</color>
-    <color name="x_outline_soft">#E5E2E1</color>
-    <color name="x_terracota">#974818</color>
-    <color name="x_error">#BA1A1A</color>
-    <color name="x_error_container">#FFDAD6</color>
+    <color name="x_green">#1F7A4D</color>
+    <color name="x_green_soft">#165C39</color>
+    <color name="x_mint">#DCEBE0</color>
+    <color name="x_on_mint">#0F3D2E</color>
+    <color name="x_ink">#15241D</color>
+    <color name="x_muted">#4C5F56</color>
+    <color name="x_surface_high">#F3F8F4</color>
+    <color name="x_outline">#B8D0C0</color>
+    <color name="x_outline_soft">#D3E1D6</color>
+    <color name="x_terracota">#1F4E8C</color>
+    <color name="x_error">#A92F2A</color>
+    <color name="x_error_container">#F6DAD7</color>
+    <color name="x_cafetal">#0F3D2E</color>
+    <color name="x_maiz">#F3B53F</color>
+    <color name="x_cereza">#C23B35</color>
+    <color name="x_noche">#0A2E22</color>
+    <color name="x_papel">#F4E4BF</color>
 </resources>

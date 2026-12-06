@@ -10,37 +10,36 @@ import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.view.updateLayoutParams
+import androidx.appcompat.app.AppCompatActivity
 
-class activity_mapa_ruta : PantallaXicomby() {
+class activity_mapa_ruta : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        cargarPantalla(R.layout.activity_mapa_ruta)
-        val ruta = rutaActual() ?: return
-        mostrar(R.id.lblClave, ruta.code)
-        mostrar(R.id.lblRuta, ruta.title)
-        val paradas = ruta.stops.take(12)
-        mostrarRecorrido(findViewById(R.id.mapa), findViewById(R.id.listaParadas), paradas, numerado = true)
-        val scroll = findViewById<ScrollView>(R.id.mapaScroll)
-        val mapa = findViewById<View>(R.id.mapaInicial)
-        val panel = findViewById<View>(R.id.paradasPanel)
-        scroll.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
-            if (bottom - top != oldBottom - oldTop && bottom > top) {
-                mapa.updateLayoutParams<LinearLayout.LayoutParams> { height = bottom - top }
-            }
-        }
-        accion(R.id.btnVerParadas) { scroll.smoothScrollTo(0, panel.top) }
+        setContentView(R.layout.activity_mapa_ruta)
+        prepararVentana()
+        val usuario = cuentaActual() ?: run { mostrarLogin(); return }
+        val administrador = usuario.rol == Personal.ADMINISTRADOR
+        val seccion = if (intent.hasExtra("ruta")) {
+            if (administrador) R.id.nav_gestion else R.id.nav_rutas
+        } else R.id.nav_home
+        MenuPrincipal.configurarNavegacionFormulario(this, seccion, administrador)
+        val rutas = DatabaseHelper(this).use { it.routes() }
+        prepararMapa(findViewById(R.id.main), rutas, intent.getStringExtra("ruta").orEmpty(), savedInstanceState == null)
     }
 
     private class VistaMapa(context: Context, paradas: Int, private val numerado: Boolean) : View(context) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val density = resources.displayMetrics.density
         private val green = ContextCompat.getColor(context, R.color.x_green)
+        private val red = ContextCompat.getColor(context, R.color.x_cereza)
         private val puntos = paradas.coerceAtMost(12)
 
         init {
@@ -50,7 +49,7 @@ class activity_mapa_ruta : PantallaXicomby() {
         override fun onDraw(canvas: Canvas) {
             val w = width.toFloat()
             val h = height.toFloat()
-            paint.color = Color.rgb(231, 237, 222)
+            paint.color = Color.rgb(228, 237, 230)
             canvas.drawRoundRect(0f, 0f, w, h, 16 * density, 16 * density, paint)
             paint.color = Color.rgb(251, 251, 244)
             paint.strokeWidth = 6 * density
@@ -72,7 +71,7 @@ class activity_mapa_ruta : PantallaXicomby() {
                 canvas.drawLine(fin.first, inicio.second, fin.first, fin.second, paint)
             }
             posiciones.forEachIndexed { index, (x, y) ->
-                paint.color = green
+                paint.color = if (index == posiciones.lastIndex && index > 0) red else green
                 canvas.drawCircle(x, y, (if (numerado) 10 else 6) * density, paint)
                 if (numerado) {
                     paint.color = Color.WHITE
@@ -90,11 +89,16 @@ class activity_mapa_ruta : PantallaXicomby() {
             paradas: List<String>,
             numerado: Boolean
         ) {
+            mostrarMapa(mapa, paradas, numerado)
+            lista.mostrarParadas(paradas, numeradas = numerado)
+        }
+
+        internal fun mostrarMapa(mapa: FrameLayout, paradas: List<String>, numerado: Boolean) {
+            mapa.removeAllViews()
             mapa.addView(
                 VistaMapa(mapa.context, paradas.size, numerado),
                 FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
             )
-            lista.mostrarParadas(paradas, numeradas = numerado)
         }
 
         private fun LinearLayout.mostrarParadas(paradas: List<String>, numeradas: Boolean) {
@@ -128,6 +132,36 @@ class activity_mapa_ruta : PantallaXicomby() {
                 }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
                 addView(fila)
             }
+        }
+    }
+}
+
+private fun prepararMapa(root: View, rutas: List<TransitRoute>, clave: String, seleccionarRuta: Boolean) {
+    val selector = root.findViewById<Spinner>(R.id.selectorRutas)
+    selector.adapter = ArrayAdapter(root.context, android.R.layout.simple_spinner_dropdown_item,
+        rutas.map { "${it.code} · ${it.title}" })
+    val titulo = root.findViewById<TextView>(R.id.lblRuta)
+    val mapa = root.findViewById<FrameLayout>(R.id.mapa)
+    val paradas = root.findViewById<LinearLayout>(R.id.listaParadas)
+    val scroll = root.findViewById<ScrollView>(R.id.mapaScroll)
+    val panel = root.findViewById<View>(R.id.paradasPanel)
+    root.findViewById<View>(R.id.btnVerParadas).setOnClickListener { scroll.smoothScrollTo(0, panel.top) }
+
+    if (rutas.isEmpty()) {
+        titulo.text = "No hay rutas registradas."
+        activity_mapa_ruta.mostrarRecorrido(mapa, paradas, emptyList(), numerado = true)
+        return
+    }
+    if (seleccionarRuta) {
+        val indice = rutas.indexOfFirst { it.code == clave }
+        selector.setSelection(if (indice >= 0) indice else rutas.indexOfFirst(TransitRoute::active).coerceAtLeast(0))
+    }
+    selector.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+        override fun onNothingSelected(parent: AdapterView<*>) = Unit
+        override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+            val ruta = rutas[position]
+            titulo.text = ruta.title
+            activity_mapa_ruta.mostrarRecorrido(mapa, paradas, ruta.stops, numerado = true)
         }
     }
 }

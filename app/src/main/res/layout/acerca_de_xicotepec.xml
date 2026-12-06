@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView
+        style="@style/Xicomby.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Conoce Xicotepec" />
+    <TextView
+        style="@style/Xicomby.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lugares del Pueblo Mágico que puedes visitar." />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/x_card"
+        android:clipToOutline="true"
+        android:layout_marginBottom="12dp">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="161dp"
+            android:src="@drawable/lugar_xicotepec_1"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp">
+            <TextView
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mirador de la Cruz Celestial" />
+            <TextView
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cruz de 30 metros en la cima del cerro del Cojolico. Se sube por un sendero empedrado de 750 escalones." />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/x_card"
+        android:clipToOutline="true"
+        android:layout_marginBottom="12dp">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="161dp"
+            android:src="@drawable/lugar_xicotepec_2"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp">
+            <TextView
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Virgen de Guadalupe monumental" />
+            <TextView
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Escultura de 23 metros en el cerro El Tabacal. Se alcanza a ver desde muchos puntos de Xicotepec." />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/x_card"
+        android:clipToOutline="true"
+        android:layout_marginBottom="12dp">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="161dp"
+            android:src="@drawable/lugar_xicotepec_3"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp">
+            <TextView
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Parroquia de San Juan Bautista" />
+            <TextView
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Iglesia de dos torres con arcos en punta y remates afilados." />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/x_card"
+        android:clipToOutline="true"
+        android:layout_marginBottom="12dp">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="161dp"
+            android:src="@drawable/lugar_xicotepec_4"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp">
+            <TextView
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="La Xochipila" />
+            <TextView
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Peña sagrada de 5 metros donde se unen dos arroyos. Ahí todavía se hacen rituales, danzas y limpias con copal." />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:focusableInTouchMode="true">
+        <TextView
+            style="@style/Xicomby.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Horarios de servicio" />
+        <TextView
+            style="@style/Xicomby.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Consulta las salidas y la frecuencia de cada ruta." />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/x_card"
+            android:padding="18dp">
+            <TextView
+                style="@style/Xicomby.FormLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ruta" />
+            <Spinner
+                android:id="@+id/selectorRutas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:backgroundTint="@color/x_green"
+                android:paddingStart="8dp"
+                android:contentDescription="Seleccionar ruta" />
+        </LinearLayout>
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="12dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/x_card"
+            android:padding="18dp">
+            <TextView
+                android:id="@+id/lblClave"
+                style="@style/Xicomby.Chip"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content" />
+            <TextView
+                android:id="@+id/lblRuta"
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+            <TextView
+                android:id="@+id/lblEstado"
+                style="@style/Xicomby.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                style="@style/Xicomby.Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Salidas programadas"
+                android:layout_marginTop="9dp" />
+            <TextView
+                android:id="@+id/lblPrimera"
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/lblUltima"
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/lblFrecuencia"
+                style="@style/Xicomby.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDetalles"
+                style="@style/Xicomby.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ver detalles  →" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
