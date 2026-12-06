@@ -9,7 +9,7 @@
     <LinearLayout
         style="@style/Xicomby.TopBar"
         android:layout_width="0dp"
-        android:layout_height="62dp"
+        android:layout_height="@dimen/x_app_bar_height"
         android:orientation="horizontal"
         android:id="@+id/encabezado"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,8 +18,8 @@
         <ImageButton
             android:id="@+id/btnRegresar"
             style="@style/Xicomby.BackButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:src="@drawable/x_back"
             app:tint="@color/x_white"
             android:contentDescription="Regresar" />
@@ -66,17 +66,27 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/x_card"
-                android:padding="16dp">
+                android:padding="14dp">
                 <TextView
-                    style="@style/Xicomby.Title"
+                    style="@style/Xicomby.FormTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Editar horario" />
                 <TextView
                     android:id="@+id/lblRuta"
-                    style="@style/Xicomby.Body"
+                    style="@style/Xicomby.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:drawableStart="@drawable/x_route"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/x_green_soft" />
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Frecuencia en minutos"
+                    android:labelFor="@id/txtFrecuencia"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtFrecuencia"
                     style="@style/Xicomby.Field"
@@ -84,6 +94,12 @@
                     android:layout_height="wrap_content"
                     android:hint="Frecuencia en minutos"
                     android:inputType="number" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Primera salida"
+                    android:labelFor="@id/txtSalida"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtSalida"
                     style="@style/Xicomby.Field"
@@ -91,6 +107,12 @@
                     android:layout_height="wrap_content"
                     android:hint="Primera salida (HH:mm)"
                     android:inputType="time" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Última salida"
+                    android:labelFor="@id/txtLlegada"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtLlegada"
                     style="@style/Xicomby.Field"

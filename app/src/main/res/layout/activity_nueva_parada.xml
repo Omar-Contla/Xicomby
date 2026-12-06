@@ -9,7 +9,7 @@
     <LinearLayout
         style="@style/Xicomby.TopBar"
         android:layout_width="0dp"
-        android:layout_height="62dp"
+        android:layout_height="@dimen/x_app_bar_height"
         android:orientation="horizontal"
         android:id="@+id/encabezado"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,8 +18,8 @@
         <ImageButton
             android:id="@+id/btnRegresar"
             style="@style/Xicomby.BackButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:src="@drawable/x_back"
             app:tint="@color/x_white"
             android:contentDescription="Regresar" />
@@ -66,17 +66,27 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/x_card"
-                android:padding="16dp">
+                android:padding="14dp">
                 <TextView
-                    style="@style/Xicomby.Title"
+                    style="@style/Xicomby.FormTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Registrar parada" />
                 <TextView
                     android:id="@+id/lblRuta"
-                    style="@style/Xicomby.Body"
+                    style="@style/Xicomby.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:drawableStart="@drawable/x_route"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="@color/x_green_soft" />
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:text="Nombre de la parada"
+                    android:labelFor="@id/txtParada"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtParada"
                     style="@style/Xicomby.Field"

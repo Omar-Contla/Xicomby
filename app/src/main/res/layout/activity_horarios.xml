@@ -9,7 +9,7 @@
     <LinearLayout
         style="@style/Xicomby.TopBar"
         android:layout_width="0dp"
-        android:layout_height="62dp"
+        android:layout_height="@dimen/x_app_bar_height"
         android:id="@+id/encabezado"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

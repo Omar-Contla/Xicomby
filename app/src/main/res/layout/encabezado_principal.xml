@@ -4,11 +4,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Xicomby.TopBar"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="@dimen/x_app_bar_height"
     android:id="@+id/encabezado">
     <ImageView
-        android:layout_width="43dp"
-        android:layout_height="43dp"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
         android:src="@drawable/xicomby_logo_oficial"
         android:id="@+id/marcaInicio"
         android:contentDescription="Inicio de Xicomby" />
@@ -27,8 +27,8 @@
         android:layout_height="48dp">
         <TextView
             android:id="@+id/btnPerfilMenu"
-            android:layout_width="37dp"
-            android:layout_height="37dp"
+            android:layout_width="33dp"
+            android:layout_height="33dp"
             android:layout_gravity="center"
             android:background="@drawable/x_avatar"
             android:gravity="center"

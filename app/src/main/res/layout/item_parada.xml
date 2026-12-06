@@ -1,4 +1,36 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:padding="16dp" android:orientation="vertical" android:background="@drawable/x_card">
-    <TextView android:id="@+id/lblParada" style="@style/Xicomby.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" />
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnEditar" style="@style/Xicomby.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:textAllCaps="false" android:text="Editar parada" />
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:padding="10dp"
+    android:orientation="horizontal"
+    android:background="@drawable/x_card"
+    android:gravity="center_vertical">
+    <TextView
+        android:id="@+id/lblParada"
+        style="@style/Xicomby.Section"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_weight="1"
+        android:layout_marginEnd="9dp"
+        android:drawableStart="@drawable/x_stop"
+        android:drawablePadding="8dp"
+        android:drawableTint="@color/x_green_soft" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEditar"
+        style="@style/Xicomby.Button.Soft"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:textAllCaps="false"
+        android:text="Editar"
+        android:contentDescription="Editar parada"
+        app:icon="@drawable/x_arrow"
+        app:iconSize="18dp"
+        app:iconGravity="textEnd"
+        app:iconPadding="6dp" />
 </LinearLayout>

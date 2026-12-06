@@ -10,7 +10,7 @@
         android:id="@+id/encabezado"
         layout="@layout/encabezado_principal"
         android:layout_width="0dp"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/x_app_bar_height"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -20,13 +20,13 @@
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="16dp"
+        android:paddingTop="12dp"
         android:orientation="vertical"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/encabezado">
         <TextView
-            style="@style/Xicomby.Title"
+            style="@style/Xicomby.PageTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Rutas de combis" />
@@ -40,7 +40,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/x_card"
-            android:padding="18dp">
+            android:padding="10dp"
+            android:layout_marginTop="3dp">
             <TextView
                 style="@style/Xicomby.FormLabel"
                 android:layout_width="match_parent"
@@ -49,17 +50,18 @@
                 android:labelFor="@id/txtBuscar" />
             <EditText
                 android:id="@+id/txtBuscar"
-                style="@style/Xicomby.Field"
+                style="@style/Xicomby.Field.Search"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:hint="Busca ruta o parada"
-                android:maxLines="1" />
+                android:maxLines="1"
+                android:minHeight="48dp" />
             <Spinner
                 android:id="@+id/filtroRutas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="50dp"
+                android:minHeight="44dp"
                 android:backgroundTint="@color/x_green"
                 android:paddingStart="8dp"
                 android:contentDescription="Filtrar rutas" />
@@ -69,14 +71,18 @@
             style="@style/Xicomby.Section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="17dp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="3dp"
+            android:textSize="20sp" />
         <TextView
             android:id="@+id/lblVacio"
-            style="@style/Xicomby.Body"
+            style="@style/Xicomby.Empty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:drawableStart="@drawable/x_route"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/x_green_soft" />
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaRutas"

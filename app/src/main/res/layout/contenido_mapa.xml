@@ -13,7 +13,7 @@
         android:padding="16dp"
         android:focusableInTouchMode="true">
         <TextView
-            style="@style/Xicomby.Title"
+            style="@style/Xicomby.PageTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Mapa y paradas" />
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/x_card"
-            android:padding="18dp">
+            android:padding="12dp">
             <TextView
                 style="@style/Xicomby.FormLabel"
                 android:layout_width="match_parent"
@@ -51,7 +51,7 @@
         <FrameLayout
             android:id="@+id/mapa"
             android:layout_width="match_parent"
-            android:layout_height="286dp"
+            android:layout_height="@dimen/x_map_height"
             android:background="@drawable/x_card"
             android:clipToOutline="true" />
         <com.google.android.material.button.MaterialButton
@@ -60,7 +60,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Ver paradas"
-            android:layout_marginTop="9dp" />
+            android:layout_marginTop="9dp"
+            app:icon="@drawable/x_stop"
+            app:iconSize="18dp"
+            app:iconGravity="textStart"
+            app:iconPadding="6dp" />
         <LinearLayout
             android:id="@+id/paradasPanel"
             android:layout_width="match_parent"

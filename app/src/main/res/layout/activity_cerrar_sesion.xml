@@ -9,7 +9,7 @@
     <LinearLayout
         style="@style/Xicomby.TopBar"
         android:layout_width="0dp"
-        android:layout_height="62dp"
+        android:layout_height="@dimen/x_app_bar_height"
         android:orientation="horizontal"
         android:id="@+id/encabezado"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,8 +18,8 @@
         <ImageButton
             android:id="@+id/btnRegresar"
             style="@style/Xicomby.BackButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:src="@drawable/x_back"
             app:tint="@color/x_white"
             android:contentDescription="Regresar" />
@@ -60,9 +60,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="16dp"
+            android:background="@drawable/x_card">
             <TextView
-                style="@style/Xicomby.Title"
+                style="@style/Xicomby.FormTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Cerrar sesión" />

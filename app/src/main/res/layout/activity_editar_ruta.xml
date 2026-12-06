@@ -9,7 +9,7 @@
     <LinearLayout
         style="@style/Xicomby.TopBar"
         android:layout_width="0dp"
-        android:layout_height="62dp"
+        android:layout_height="@dimen/x_app_bar_height"
         android:orientation="horizontal"
         android:id="@+id/encabezado"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,8 +18,8 @@
         <ImageButton
             android:id="@+id/btnRegresar"
             style="@style/Xicomby.BackButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:src="@drawable/x_back"
             app:tint="@color/x_white"
             android:contentDescription="Regresar" />
@@ -66,7 +66,18 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/x_card"
-                android:padding="16dp">
+                android:padding="14dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ruta_datos"
+                    style="@style/Xicomby.FormTitle" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Clave de ruta"
+                    android:labelFor="@id/txtClave"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtClave"
                     style="@style/Xicomby.Field"
@@ -74,6 +85,12 @@
                     android:layout_height="wrap_content"
                     android:hint="Clave de ruta, por ejemplo R-10"
                     android:inputType="textCapCharacters" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre o recorrido"
+                    android:labelFor="@id/txtRuta"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtRuta"
                     style="@style/Xicomby.Field"
@@ -84,9 +101,14 @@
                 <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/switchServicio"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:text="Ruta en servicio"
-                    android:checked="true" />
+                    android:checked="true"
+                    android:minHeight="48dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="9dp"
+                    android:background="@drawable/x_campo_normal"
+                    android:layout_marginBottom="7dp" />
                 <TextView
                     android:id="@+id/lblError"
                     style="@style/Xicomby.Body"
@@ -105,14 +127,22 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textAllCaps="false"
-                    android:text="Gestionar paradas" />
+                    android:text="Gestionar paradas"
+                    app:icon="@drawable/x_stop"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp" />
                 <com.google.android.material.button.MaterialButton
                     style="@style/Xicomby.Button.Outlined"
                     android:id="@+id/btnGestionHorario"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textAllCaps="false"
-                    android:text="Gestionar horario" />
+                    android:text="Gestionar horario"
+                    app:icon="@drawable/x_schedule"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp" />
                 <com.google.android.material.button.MaterialButton
                     style="@style/Xicomby.Button.Danger"
                     android:id="@+id/btnEliminar"

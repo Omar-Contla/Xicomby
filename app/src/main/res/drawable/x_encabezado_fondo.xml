@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:angle="0" android:startColor="@color/x_cafetal" android:endColor="@color/x_tinta_noche" />
+        </shape>
+    </item>
+    <item android:gravity="bottom" android:height="1dp">
+        <shape>
+            <solid android:color="#4CF3B53F" />
+        </shape>
+    </item>
+</layer-list>

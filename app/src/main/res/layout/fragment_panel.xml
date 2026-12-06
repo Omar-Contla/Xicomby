@@ -12,7 +12,7 @@
             android:id="@+id/encabezado"
             layout="@layout/encabezado_principal"
             android:layout_width="0dp"
-            android:layout_height="64dp"
+            android:layout_height="@dimen/x_app_bar_height"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -20,38 +20,61 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp"
+            android:padding="@dimen/x_screen_inset"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_bias="0"
             app:layout_constraintTop_toBottomOf="@id/encabezado">
-            <TextView
-                android:id="@+id/lblTituloGestion"
-                style="@style/Xicomby.Title"
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Panel principal" />
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:padding="20dp"
-                android:background="@drawable/x_logo_fondo">
-                <TextView
-                    style="@style/Xicomby.Section"
-                    android:layout_width="match_parent"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/x_panel_hero"
+                android:clipToOutline="true">
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:foreground="@drawable/x_cielo_sierra"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/sierra_camino_atardecer"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/x_white"
-                    android:text="Operación de red" />
-                <TextView
-                    android:id="@+id/lblEstado"
-                    style="@style/Xicomby.Body"
-                    android:textColor="@color/x_mint"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
+                    android:orientation="vertical"
+                    android:gravity="center_vertical"
+                    android:padding="17dp"
+                    android:minHeight="156dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent">
+                    <TextView
+                        android:id="@+id/lblTituloGestion"
+                        style="@style/Xicomby.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Panel principal"
+                        android:textColor="@color/x_white"
+                        android:textSize="32sp"
+                        android:accessibilityHeading="true"
+                        android:paddingBottom="4dp" />
+                    <TextView
+                        android:id="@+id/lblEstado"
+                        style="@style/Xicomby.Body"
+                        android:textColor="@color/x_dorado_suave"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:paddingBottom="0dp"
+                        android:layout_marginTop="3dp" />
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -59,37 +82,50 @@
                 android:orientation="horizontal">
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:layout_marginEnd="6dp"
                     android:background="@drawable/x_card"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp"
+                    android:padding="8dp"
                     android:id="@+id/cardContadorActivas"
                     android:foreground="?attr/selectableItemBackground"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:backgroundTint="@color/x_mint"
+                    android:minHeight="98dp">
+                    <ImageView
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:src="@drawable/x_schedule"
+                        android:importantForAccessibility="no"
+                        android:layout_marginBottom="2dp"
+                        app:tint="@color/x_green_soft" />
                     <TextView
                         android:id="@+id/lblTotalActivas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/x_green"
-                        android:textSize="24sp"
+                        android:textColor="@color/x_green_soft"
+                        android:textSize="27sp"
                         android:textStyle="bold"
-                        android:text="0" />
+                        android:text="0"
+                        android:fontFamily="@font/figtree"
+                        android:includeFontPadding="false" />
                     <TextView
                         style="@style/Xicomby.Body"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingBottom="0dp"
                         android:textSize="12sp"
-                        android:text="@string/inicio_contador_activas" />
+                        android:text="@string/inicio_contador_activas"
+                        android:gravity="center"
+                        android:textColor="@color/x_muted" />
                 </LinearLayout>
                 <LinearLayout
                     android:id="@+id/cardContadorParadas"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:layout_marginStart="6dp"
                     android:layout_marginEnd="6dp"
@@ -99,51 +135,77 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="8dp"
+                    android:backgroundTint="@color/x_dorado_suave"
+                    android:minHeight="98dp">
+                    <ImageView
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:src="@drawable/x_stop"
+                        android:importantForAccessibility="no"
+                        android:layout_marginBottom="2dp"
+                        app:tint="@color/x_cafetal" />
                     <TextView
                         android:id="@+id/lblTotalParadas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/x_terracota"
-                        android:textSize="24sp"
+                        android:textColor="@color/x_cafetal"
+                        android:textSize="27sp"
                         android:textStyle="bold"
-                        android:text="0" />
+                        android:text="0"
+                        android:fontFamily="@font/figtree"
+                        android:includeFontPadding="false" />
                     <TextView
                         style="@style/Xicomby.Body"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingBottom="0dp"
                         android:textSize="12sp"
-                        android:text="@string/inicio_contador_paradas" />
+                        android:text="@string/inicio_contador_paradas"
+                        android:gravity="center"
+                        android:textColor="@color/x_muted" />
                 </LinearLayout>
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:layout_marginStart="6dp"
                     android:background="@drawable/x_card"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="12dp"
+                    android:padding="8dp"
                     android:id="@+id/cardContadorRutas"
                     android:foreground="?attr/selectableItemBackground"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:backgroundTint="@color/x_talavera_suave"
+                    android:minHeight="98dp">
+                    <ImageView
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:src="@drawable/x_route"
+                        android:importantForAccessibility="no"
+                        android:layout_marginBottom="2dp"
+                        app:tint="@color/x_terracota" />
                     <TextView
                         android:id="@+id/lblTotalRutas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/x_ink"
-                        android:textSize="24sp"
+                        android:textColor="@color/x_terracota"
+                        android:textSize="27sp"
                         android:textStyle="bold"
-                        android:text="0" />
+                        android:text="0"
+                        android:fontFamily="@font/figtree"
+                        android:includeFontPadding="false" />
                     <TextView
                         style="@style/Xicomby.Body"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingBottom="0dp"
                         android:textSize="12sp"
-                        android:text="@string/inicio_contador_rutas" />
+                        android:text="@string/inicio_contador_rutas"
+                        android:gravity="center"
+                        android:textColor="@color/x_muted" />
                 </LinearLayout>
             </LinearLayout>
             <com.google.android.material.button.MaterialButton
@@ -152,7 +214,11 @@
                 android:layout_height="wrap_content"
                 android:minHeight="49dp"
                 android:textAllCaps="false"
-                android:text="Registrar nueva ruta  →" />
+                android:text="Registrar nueva ruta"
+                app:icon="@drawable/x_agregar"
+                app:iconGravity="textStart"
+                app:iconSize="19dp"
+                app:iconPadding="7dp" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

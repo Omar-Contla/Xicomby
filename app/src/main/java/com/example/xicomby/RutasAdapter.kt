@@ -79,7 +79,11 @@ internal fun TextView.aplicarLetrero(ruta: TransitRoute) {
     setBackgroundResource(R.drawable.x_route_sign)
     backgroundTintList = ColorStateList.valueOf(color)
     val usaBlanco = ColorUtils.calculateContrast(blanco, color) >= ColorUtils.calculateContrast(tinta, color)
-    setTextColor(if (usaBlanco) blanco else tinta)
+    val colorContenido = if (usaBlanco) blanco else tinta
+    setTextColor(colorContenido)
+    val icono = ContextCompat.getDrawable(context, R.drawable.x_combi_letrero)?.mutate()
+    icono?.setTint(colorContenido)
+    setCompoundDrawablesRelativeWithIntrinsicBounds(icono, null, null, null)
     text = ruta.code
 }
 

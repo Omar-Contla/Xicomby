@@ -10,7 +10,7 @@
         android:id="@+id/encabezado"
         layout="@layout/encabezado_principal"
         android:layout_width="0dp"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/x_app_bar_height"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -30,7 +30,7 @@
             android:orientation="vertical"
             android:padding="20dp">
             <TextView
-                style="@style/Xicomby.Title"
+                style="@style/Xicomby.PageTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Ajustes" />
@@ -67,22 +67,25 @@
                 android:layout_marginBottom="12dp"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:background="@drawable/x_card">
+                android:background="@drawable/x_panel_hero">
                 <TextView
                     style="@style/Xicomby.Section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Operación de red" />
+                    android:text="Operación de red"
+                    android:textColor="@color/x_white" />
                 <TextView
                     android:id="@+id/lblEstado"
                     style="@style/Xicomby.Body"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/x_dorado_suave" />
                 <TextView
                     style="@style/Xicomby.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Los cambios se guardan en este dispositivo." />
+                    android:text="Los cambios se guardan en este dispositivo."
+                    android:textColor="@color/x_mint" />
             </LinearLayout>
             <com.google.android.material.button.MaterialButton
                 style="@style/Xicomby.Button.Danger"

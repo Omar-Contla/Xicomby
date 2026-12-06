@@ -32,7 +32,7 @@
     <style name="Xicomby.Field" parent="Widget.AppCompat.EditText"><item name="android:background">@drawable/x_campo</item><item name="android:paddingStart">16dp</item><item name="android:paddingEnd">16dp</item><item name="android:paddingTop">14dp</item><item name="android:paddingBottom">14dp</item><item name="android:minHeight">52dp</item><item name="android:layout_marginBottom">12dp</item><item name="android:textSize">16sp</item><item name="android:textColor">@color/x_ink</item><item name="android:textColorHint">@color/x_muted</item></style>
 
     <!-- Contenedores -->
-    <style name="Xicomby.TopBar"><item name="android:background">@color/x_cafetal</item><item name="android:paddingStart">12dp</item><item name="android:paddingEnd">16dp</item><item name="android:gravity">center_vertical</item></style>
+    <style name="Xicomby.TopBar"><item name="android:background">@drawable/x_encabezado_fondo</item><item name="android:paddingStart">12dp</item><item name="android:paddingEnd">16dp</item><item name="android:gravity">center_vertical</item></style>
     <style name="Xicomby.BackButton"><item name="android:background">?attr/selectableItemBackgroundBorderless</item><item name="android:padding">10dp</item><item name="android:layout_marginEnd">12dp</item><item name="android:scaleType">centerInside</item></style>
     <style name="Xicomby.Chip"><item name="android:background">@drawable/x_mint</item><item name="android:paddingStart">12dp</item><item name="android:paddingEnd">12dp</item><item name="android:paddingTop">5dp</item><item name="android:paddingBottom">5dp</item><item name="android:textSize">12sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_on_mint</item></style>
 
@@ -46,11 +46,15 @@
 
     <style name="Xicomby.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch"><item name="useMaterialThemeColors">true</item><item name="android:textColor">@color/x_ink</item><item name="android:textSize">15sp</item></style>
     <style name="Xicomby.BottomNav" parent="Widget.MaterialComponents.BottomNavigationView">
-        <item name="android:background">@color/x_white</item>
+        <item name="android:background">@drawable/x_navegacion_fondo</item>
         <item name="itemIconTint">@color/bottom_nav_item_color</item>
         <item name="itemTextColor">@color/bottom_nav_item_color</item>
         <item name="elevation">8dp</item>
-        <item name="itemIconSize">22dp</item>
+        <item name="itemIconSize">21dp</item>
+        <item name="itemPaddingTop">6dp</item>
+        <item name="itemPaddingBottom">6dp</item>
+        <item name="itemTextAppearanceActive">@style/Xicomby.NavLabel.Active</item>
+        <item name="itemTextAppearanceInactive">@style/Xicomby.NavLabel</item>
         <item name="itemActiveIndicatorStyle">@style/Xicomby.NavIndicator</item>
         <item name="itemHorizontalTranslationEnabled">false</item>
         <item name="labelVisibilityMode">labeled</item>
@@ -58,7 +62,7 @@
     <style name="Xicomby.TopTitle" parent="Xicomby.Section">
         <item name="android:textColor">@color/x_white</item>
         <item name="android:paddingBottom">0dp</item>
-        <item name="android:textSize">25sp</item>
+        <item name="android:textSize">22sp</item>
     </style>
     <style name="Xicomby.FormLabel" parent="Xicomby">
         <item name="android:textColor">@color/x_ink</item>
@@ -68,5 +72,59 @@
     </style>
     <style name="Xicomby.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/bottom_nav_indicator</item>
+        <item name="android:width">54dp</item>
+        <item name="android:height">27dp</item>
+    </style>
+    <style name="Xicomby.NavLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="fontFamily">@font/figtree</item>
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Xicomby.NavLabel.Active" parent="Xicomby.NavLabel">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Xicomby.PageTitle" parent="Xicomby.Title">
+        <item name="android:drawableStart">@drawable/x_acento_titulo</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:textSize">31sp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+    <style name="Xicomby.FormTitle" parent="Xicomby.PageTitle">
+        <item name="android:textSize">27sp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <style name="Xicomby.Field.Search" parent="Xicomby.Field">
+        <item name="android:drawableStart">@drawable/x_buscar</item>
+        <item name="android:drawableTint">@color/x_green_soft</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:textSize">@dimen/x_search_size</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+    <style name="Xicomby.Button.Soft" parent="Xicomby.Button.Outlined">
+        <item name="backgroundTint">@color/x_surface_high</item>
+        <item name="strokeColor">@color/x_outline_soft</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+    </style>
+    <style name="Xicomby.Empty" parent="Xicomby.Body">
+        <item name="android:background">@drawable/x_card</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:drawableTint">@color/x_green_soft</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="Xicomby.Field.Password" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/x_surface_high</item>
+        <item name="boxStrokeColor">@color/acceso_borde_campo</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconTint">@color/x_green</item>
     </style>
 </resources>

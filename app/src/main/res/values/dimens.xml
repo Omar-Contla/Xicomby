@@ -1,4 +1,10 @@
 <resources>
     <dimen name="acceso_titulo">29sp</dimen>
     <dimen name="acceso_logo">54dp</dimen>
+    <dimen name="x_app_bar_height">56dp</dimen>
+    <dimen name="x_screen_inset">16dp</dimen>
+    <dimen name="x_map_height">224dp</dimen>
+    <dimen name="x_home_map_height">86dp</dimen>
+    <dimen name="x_search_size">15sp</dimen>
+    <dimen name="x_home_title">31sp</dimen>
 </resources>

@@ -10,7 +10,7 @@
         android:id="@+id/encabezado"
         layout="@layout/encabezado_principal"
         android:layout_width="0dp"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/x_app_bar_height"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

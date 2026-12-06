@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -11,7 +12,7 @@
         android:padding="16dp"
         android:focusableInTouchMode="true">
         <TextView
-            style="@style/Xicomby.Title"
+            style="@style/Xicomby.PageTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Horarios de servicio" />
@@ -48,9 +49,10 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/x_card"
-            android:padding="18dp">
+            android:padding="14dp">
             <TextView
                 android:id="@+id/lblClave"
+                android:drawablePadding="6dp"
                 style="@style/Xicomby.Chip"
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content" />
@@ -62,9 +64,10 @@
                 android:layout_marginTop="8dp" />
             <TextView
                 android:id="@+id/lblEstado"
-                style="@style/Xicomby.Label"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                style="@style/Xicomby.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp" />
             <TextView
                 style="@style/Xicomby.Section"
                 android:layout_width="match_parent"
@@ -75,23 +78,45 @@
                 android:id="@+id/lblPrimera"
                 style="@style/Xicomby.Body"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:padding="9dp"
+                android:background="@drawable/x_campo_normal"
+                android:layout_marginBottom="6dp"
+                android:drawableStart="@drawable/x_schedule"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/x_green_soft" />
             <TextView
                 android:id="@+id/lblUltima"
                 style="@style/Xicomby.Body"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:padding="9dp"
+                android:background="@drawable/x_campo_normal"
+                android:layout_marginBottom="6dp"
+                android:drawableStart="@drawable/x_schedule"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/x_green_soft" />
             <TextView
                 android:id="@+id/lblFrecuencia"
                 style="@style/Xicomby.Body"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:padding="9dp"
+                android:background="@drawable/x_campo_normal"
+                android:layout_marginBottom="6dp"
+                android:drawableStart="@drawable/x_route"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/x_green_soft" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDetalles"
                 style="@style/Xicomby.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ver detalles  →" />
+                android:text="Ver detalles"
+                app:icon="@drawable/x_arrow"
+                app:iconSize="18dp"
+                app:iconGravity="textEnd"
+                app:iconPadding="6dp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

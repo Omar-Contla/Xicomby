@@ -10,7 +10,7 @@
         android:id="@+id/encabezado"
         layout="@layout/encabezado_principal"
         android:layout_width="0dp"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/x_app_bar_height"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -20,13 +20,13 @@
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="16dp"
+        android:paddingTop="12dp"
         android:orientation="vertical"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/encabezado">
         <TextView
-            style="@style/Xicomby.Title"
+            style="@style/Xicomby.PageTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tus rutas favoritas" />
@@ -37,10 +37,13 @@
             android:text="Ten a la mano los recorridos que más usas." />
         <TextView
             android:id="@+id/lblVacio"
-            style="@style/Xicomby.Body"
+            style="@style/Xicomby.Empty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:drawableStart="@drawable/x_heart"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/x_green_soft" />
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaRutas"
@@ -60,11 +63,15 @@
         style="@style/Xicomby.Button.Outlined"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Explorar rutas  →"
+        android:text="Explorar rutas"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:icon="@drawable/x_route"
+        app:iconSize="18dp"
+        app:iconGravity="textStart"
+        app:iconPadding="6dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>

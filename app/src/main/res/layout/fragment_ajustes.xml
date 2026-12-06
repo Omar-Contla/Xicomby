@@ -10,7 +10,7 @@
         android:id="@+id/encabezado"
         layout="@layout/encabezado_principal"
         android:layout_width="0dp"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/x_app_bar_height"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -31,7 +31,7 @@
             android:padding="16dp"
             android:focusableInTouchMode="true">
             <TextView
-                style="@style/Xicomby.Title"
+                style="@style/Xicomby.PageTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Ajustes" />
@@ -44,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/x_card"
+                android:background="@drawable/x_panel_hero"
                 android:padding="18dp">
                 <TextView
                     android:id="@+id/inicialesPerfil"
@@ -64,26 +64,35 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:layout_marginTop="10dp" />
+                    android:layout_marginTop="10dp"
+                    android:textColor="@color/x_white" />
                 <TextView
                     android:id="@+id/correoPerfil"
                     style="@style/Xicomby.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center" />
+                    android:gravity="center"
+                    android:textColor="@color/x_mint" />
                 <TextView
                     android:id="@+id/lblRol"
                     style="@style/Xicomby.Label"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center" />
+                    android:gravity="center"
+                    android:textColor="@color/x_dorado_suave" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFavoritos"
                     style="@style/Xicomby.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Tus rutas favoritas"
-                    app:icon="@drawable/x_heart" />
+                    app:icon="@drawable/x_heart"
+                    android:textColor="@color/x_white"
+                    app:strokeColor="@color/x_outline"
+                    app:iconGravity="textStart"
+                    app:iconSize="19dp"
+                    app:iconPadding="7dp"
+                    app:iconTint="@color/x_maiz" />
             </LinearLayout>
             <Space
                 android:layout_width="1dp"
@@ -127,7 +136,11 @@
                     style="@style/Xicomby.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Horarios y frecuencias" />
+                    android:text="Horarios y frecuencias"
+                    app:icon="@drawable/x_schedule"
+                    app:iconSize="18dp"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp" />
             </LinearLayout>
             <Space
                 android:layout_width="1dp"

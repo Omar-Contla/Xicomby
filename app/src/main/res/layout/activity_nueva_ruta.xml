@@ -9,7 +9,7 @@
     <LinearLayout
         style="@style/Xicomby.TopBar"
         android:layout_width="0dp"
-        android:layout_height="62dp"
+        android:layout_height="@dimen/x_app_bar_height"
         android:orientation="horizontal"
         android:id="@+id/encabezado"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,8 +18,8 @@
         <ImageButton
             android:id="@+id/btnRegresar"
             style="@style/Xicomby.BackButton"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:src="@drawable/x_back"
             app:tint="@color/x_white"
             android:contentDescription="Regresar" />
@@ -66,12 +66,18 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/x_card"
-                android:padding="16dp">
+                android:padding="14dp">
                 <TextView
-                    style="@style/Xicomby.Section"
+                    style="@style/Xicomby.FormTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/ruta_datos" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Clave de ruta"
+                    android:labelFor="@id/txtClave"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtClave"
                     style="@style/Xicomby.Field"
@@ -79,6 +85,12 @@
                     android:layout_height="wrap_content"
                     android:hint="Clave de ruta, por ejemplo R-10"
                     android:inputType="textCapCharacters" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre o recorrido"
+                    android:labelFor="@id/txtRuta"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtRuta"
                     style="@style/Xicomby.Field"
@@ -89,15 +101,26 @@
                 <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/switchServicio"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:text="Ruta en servicio"
-                    android:checked="true" />
+                    android:checked="true"
+                    android:minHeight="48dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="9dp"
+                    android:background="@drawable/x_campo_normal"
+                    android:layout_marginBottom="7dp" />
                 <TextView
                     style="@style/Xicomby.Section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/ruta_paradas" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Una parada por línea"
+                    android:labelFor="@id/txtParadas"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtParadas"
                     style="@style/Xicomby.Field"
@@ -112,6 +135,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/ruta_horario" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Primera salida"
+                    android:labelFor="@id/txtSalida"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtSalida"
                     style="@style/Xicomby.Field"
@@ -119,6 +148,12 @@
                     android:layout_height="wrap_content"
                     android:hint="Primera salida (HH:mm)"
                     android:inputType="time" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Última salida"
+                    android:labelFor="@id/txtLlegada"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtLlegada"
                     style="@style/Xicomby.Field"
@@ -126,6 +161,12 @@
                     android:layout_height="wrap_content"
                     android:hint="Última salida (HH:mm)"
                     android:inputType="time" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Frecuencia en minutos"
+                    android:labelFor="@id/txtFrecuencia"
+                    style="@style/Xicomby.FormLabel" />
                 <EditText
                     android:id="@+id/txtFrecuencia"
                     style="@style/Xicomby.Field"

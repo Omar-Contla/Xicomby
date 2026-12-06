@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="x_cream">#EEF3EF</color>
+    <color name="x_cream">#F3F5EF</color>
     <color name="x_white">#FFFFFF</color>
-    <color name="x_green">#1F7A4D</color>
+    <color name="x_green">#166447</color>
     <color name="x_green_soft">#165C39</color>
-    <color name="x_mint">#DCEBE0</color>
+    <color name="x_mint">#DDF0E6</color>
     <color name="x_on_mint">#0F3D2E</color>
     <color name="x_ink">#15241D</color>
     <color name="x_muted">#4C5F56</color>
-    <color name="x_surface_high">#F3F8F4</color>
+    <color name="x_surface_high">#F4F8F3</color>
     <color name="x_outline">#B8D0C0</color>
-    <color name="x_outline_soft">#D3E1D6</color>
+    <color name="x_outline_soft">#D9E4DA</color>
     <color name="x_terracota">#1F4E8C</color>
     <color name="x_error">#A92F2A</color>
     <color name="x_error_container">#F6DAD7</color>
@@ -19,4 +19,7 @@
     <color name="x_cereza">#C23B35</color>
     <color name="x_noche">#0A2E22</color>
     <color name="x_papel">#F4E4BF</color>
+    <color name="x_dorado_suave">#FFF1CD</color>
+    <color name="x_talavera_suave">#E9F0FA</color>
+    <color name="x_tinta_noche">#0A2831</color>
 </resources>
