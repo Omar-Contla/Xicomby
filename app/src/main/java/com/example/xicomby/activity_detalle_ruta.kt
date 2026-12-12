@@ -42,7 +42,7 @@ class activity_detalle_ruta : AppCompatActivity() {
         findViewById<TextView>(R.id.lblFrecuencia).text = ruta.headway
         findViewById<TextView>(R.id.lblHorario).text = ruta.service
         activity_mapa_ruta.mostrarRecorrido(
-            findViewById(R.id.mapa), findViewById(R.id.listaParadas), ruta.stops, numerado = false
+            findViewById(R.id.mapa), findViewById(R.id.listaParadas), ruta.stops, numerado = false, clave = ruta.code
         )
         findViewById<View>(R.id.btnMapa).setOnClickListener {
             startActivity(Intent(this, activity_mapa_ruta::class.java).putExtra("ruta", ruta.code))

@@ -3,7 +3,7 @@
     <dimen name="acceso_logo">52dp</dimen>
     <dimen name="x_screen_inset">18dp</dimen>
     <dimen name="x_map_height">254dp</dimen>
-    <dimen name="x_home_map_height">112dp</dimen>
+    <dimen name="x_home_map_height">168dp</dimen>
     <dimen name="x_search_size">16sp</dimen>
     <dimen name="x_home_title">30sp</dimen>
 </resources>

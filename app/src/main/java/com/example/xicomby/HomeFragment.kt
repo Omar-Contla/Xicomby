@@ -91,7 +91,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 menu.adaptadorPasajero(disponibles, usuario, favoritas, ::actualizar)
             val destacada = activas.firstOrNull() ?: rutas.firstOrNull()
             activity_mapa_ruta.mostrarMapa(
-                root.findViewById<FrameLayout>(R.id.mapaInicio), destacada?.stops.orEmpty(), numerado = false
+                root.findViewById<FrameLayout>(R.id.mapaInicio), destacada?.stops.orEmpty(), numerado = false,
+                clave = destacada?.code
             )
             mostrarRecientes(root, rutas)
         } catch (_: SQLException) {
@@ -103,16 +104,16 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val contenedor = root.findViewById<LinearLayout>(R.id.contenedorRecientes)
         val vacio = root.findViewById<TextView>(R.id.lblSinRecientes)
         val recientes = rutas.sortedByDescending(TransitRoute::active).take(3)
-        val colores = intArrayOf(R.color.x_green, R.color.x_terracota, R.color.x_green_soft, R.color.x_muted)
 
         contenedor.removeAllViews()
         vacio.visibility = if (recientes.isEmpty()) View.VISIBLE else View.GONE
 
-        recientes.forEachIndexed { indice, ruta ->
+        recientes.forEach { ruta ->
             val item = layoutInflater.inflate(R.layout.item_inicio_reciente, contenedor, false)
             item.findViewById<TextView>(R.id.lblInicialRuta).apply {
                 text = ruta.code
-                backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, colores[indice % colores.size]))
+                backgroundTintList = ColorStateList.valueOf(ruta.colorLetrero(context))
+                setTextColor(ruta.colorTextoLetrero(context))
             }
             item.findViewById<TextView>(R.id.lblNombreReciente).text = ruta.title
             item.findViewById<TextView>(R.id.lblDetalleReciente).text = "${ruta.headway} · ${ruta.service}"

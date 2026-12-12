@@ -4,7 +4,7 @@
     <dimen name="x_app_bar_height">56dp</dimen>
     <dimen name="x_screen_inset">16dp</dimen>
     <dimen name="x_map_height">224dp</dimen>
-    <dimen name="x_home_map_height">86dp</dimen>
+    <dimen name="x_home_map_height">136dp</dimen>
     <dimen name="x_search_size">15sp</dimen>
     <dimen name="x_home_title">26sp</dimen>
 </resources>

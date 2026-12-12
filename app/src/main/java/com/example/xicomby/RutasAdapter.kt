@@ -3,6 +3,7 @@ package com.example.xicomby
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -61,8 +62,9 @@ internal class RutasAdapter(
     }
 }
 
-private fun TransitRoute.colorLetrero(context: Context): Int {
-    // La clave local conserva el mismo estilo aunque cambie la búsqueda o el orden.
+internal fun TransitRoute.colorLetrero(context: Context): Int {
+    // Las rutas de Xicomby web usan el color de su letrero; las demás conservan su estilo aunque cambie la búsqueda o el orden.
+    RecorridosXicotepec.de(code)?.let { return Color.parseColor(it.color) }
     val indice = code.hashCode().ushr(2).mod(3)
     val color = when (indice) {
         1 -> R.color.x_green
@@ -72,14 +74,20 @@ private fun TransitRoute.colorLetrero(context: Context): Int {
     return ContextCompat.getColor(context, color)
 }
 
-internal fun TextView.aplicarLetrero(ruta: TransitRoute) {
-    val color = ruta.colorLetrero(context)
+// Letra blanca o tinta, la que contraste más con el color de la ruta.
+internal fun TransitRoute.colorTextoLetrero(context: Context): Int {
+    val color = colorLetrero(context)
     val blanco = ContextCompat.getColor(context, R.color.x_white)
     val tinta = ContextCompat.getColor(context, R.color.x_ink)
+    val usaBlanco = ColorUtils.calculateContrast(blanco, color) >= ColorUtils.calculateContrast(tinta, color)
+    return if (usaBlanco) blanco else tinta
+}
+
+internal fun TextView.aplicarLetrero(ruta: TransitRoute) {
+    val color = ruta.colorLetrero(context)
     setBackgroundResource(R.drawable.x_route_sign)
     backgroundTintList = ColorStateList.valueOf(color)
-    val usaBlanco = ColorUtils.calculateContrast(blanco, color) >= ColorUtils.calculateContrast(tinta, color)
-    val colorContenido = if (usaBlanco) blanco else tinta
+    val colorContenido = ruta.colorTextoLetrero(context)
     setTextColor(colorContenido)
     val icono = ContextCompat.getDrawable(context, R.drawable.x_combi_letrero)?.mutate()
     icono?.setTint(colorContenido)

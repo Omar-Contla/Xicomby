@@ -13,7 +13,7 @@ import java.util.Locale
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
-internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xicomby.db", null, 2) {
+internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xicomby.db", null, 3) {
     override fun onConfigure(db: SQLiteDatabase) {
         db.setForeignKeyConstraintsEnabled(true)
     }
@@ -42,15 +42,7 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
                 PRIMARY KEY(account_id, route_code)
             )
         """.trimIndent())
-        val routes = listOf(
-            TransitRoute("R-05", "Centro ⇄ La Esperanza", "8", "05:30", "22:30",
-                listOf("Centro", "Terminal de Autobuses", "Calle Allende", "La Esperanza")),
-            TransitRoute("R-14", "Centro ⇄ San Isidro", "12", "06:00", "21:45",
-                listOf("Centro", "San Isidro")),
-            TransitRoute("R-02", "Cecyte", stops = listOf("Cecyte")),
-            TransitRoute("R-08", "Tabacal", stops = listOf("Tabacal"))
-        )
-        routes.forEach { db.insertOrThrow("routes", null, it.values()) }
+        rutasXicotepec().forEach { db.insertOrThrow("routes", null, it.values()) }
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -59,7 +51,30 @@ internal class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, "xic
             db.execSQL("ALTER TABLE accounts ADD COLUMN address TEXT NOT NULL DEFAULT ''")
             db.execSQL("ALTER TABLE accounts ADD COLUMN phone TEXT NOT NULL DEFAULT ''")
         }
+        if (oldVersion < 3) {
+            // Las rutas de prueba se cambian por las registradas en Xicomby web.
+            db.delete("routes", "code IN ('R-05', 'R-14', 'R-02', 'R-08')", null)
+            rutasXicotepec().forEach {
+                db.insertWithOnConflict("routes", null, it.values(), SQLiteDatabase.CONFLICT_IGNORE)
+            }
+        }
     }
+
+    // Las mismas rutas, paradas y horas de servicio que tiene Xicomby web.
+    private fun rutasXicotepec() = listOf(
+        TransitRoute("R-01", "Centro ⇄ San Antonio", "", "06:30", "21:45", listOf(
+            "Centro", "Paradas cerca del campo Rubén González", "Alberca El Zapato",
+            "Destacamento Seg. A.I.E. Xicotepec", "Mirador", "Caseta", "San Antonio"
+        )),
+        TransitRoute("R-02", "Centro ⇄ Morelos", "", "06:15", "20:59", listOf(
+            "Centro", "Paradas cerca del campo Rubén González", "Alberca El Zapato",
+            "Destacamento Seg. A.I.E. Xicotepec", "Mirador", "Caseta", "Santa Cruz Chica", "Morelos"
+        )),
+        TransitRoute("R-03", "Centro ⇄ San Isidro", "", "06:15", "20:45", listOf(
+            "Centro", "Hospital Integral Xicotepec de Juárez", "Presidencia de San Isidro",
+            "Universidad Tecnológica de Xicotepec de Juárez", "Minisúper El Columpio", "San Antonio Y griega"
+        ))
+    )
 
     fun registrarPersonal(
         nombre: String,

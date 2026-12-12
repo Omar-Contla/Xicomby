@@ -60,34 +60,42 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp"
-            android:background="@drawable/x_card">
+            android:padding="16dp">
             <TextView
                 style="@style/Xicomby.FormTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:text="Cerrar sesión" />
             <TextView
                 style="@style/Xicomby.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="¿Quieres salir de tu cuenta en este dispositivo?" />
-            <com.google.android.material.button.MaterialButton
-                style="@style/Xicomby.Button.Danger"
-                android:id="@+id/btnCerrarSesion"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="49dp"
-                android:textAllCaps="false"
-                android:text="Cerrar sesión" />
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCancelar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/Xicomby.Button.Outlined"
-                android:minHeight="49dp"
-                android:textAllCaps="false"
-                android:text="Cancelar" />
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="@drawable/x_card">
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Xicomby.Button.Danger"
+                    android:id="@+id/btnCerrarSesion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="49dp"
+                    android:textAllCaps="false"
+                    android:text="Cerrar sesión" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCancelar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Xicomby.Button.Outlined"
+                    android:minHeight="49dp"
+                    android:textAllCaps="false"
+                    android:text="Cancelar" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
     <include
