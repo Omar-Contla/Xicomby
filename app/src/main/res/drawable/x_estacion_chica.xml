@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estación chica con aro de tinta; el ícono va dentro, con su color. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/x_white" />
+    <stroke android:width="2dp" android:color="@color/x_ink" />
+</shape>

@@ -5,150 +5,127 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/x_panel_hero"
-        android:clipToOutline="true">
-        <ImageView
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:foreground="@drawable/x_cielo_sierra"
-            android:importantForAccessibility="no"
-            android:scaleType="centerCrop"
-            android:src="@drawable/sierra_camino_atardecer"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="15dp"
-            android:gravity="center_vertical"
-            android:minHeight="148dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical">
-                <ImageView
-                    android:layout_width="@dimen/acceso_logo"
-                    android:layout_height="@dimen/acceso_logo"
-                    android:src="@drawable/xicomby_logo_oficial"
-                    android:importantForAccessibility="no"
-                    android:background="@drawable/x_azulejo_rutas"
-                    android:padding="3dp" />
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:text="Xicotepec de Juárez, Puebla"
-                    android:textColor="@color/x_dorado_suave"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:drawableStart="@drawable/x_pin"
-                    android:drawablePadding="7dp"
-                    android:drawableTint="@color/x_maiz" />
-            </LinearLayout>
-            <TextView
-                style="@style/Xicomby.Title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Tu combi en Xicotepec,"
-                android:textColor="@color/x_white"
-                android:textSize="@dimen/acceso_titulo"
-                android:layout_marginTop="10dp"
-                android:includeFontPadding="false"
-                android:paddingBottom="0dp"
-                android:accessibilityHeading="true" />
-            <TextView
-                style="@style/Xicomby.Title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="siempre a la mano"
-                android:textColor="@color/x_maiz"
-                android:textSize="@dimen/acceso_titulo"
-                android:layout_marginTop="0dp"
-                android:includeFontPadding="false"
-                android:paddingBottom="0dp"
-                android:accessibilityHeading="false" />
-        </LinearLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="2dp"
-        android:paddingEnd="2dp"
-        android:paddingTop="5dp">
+        android:gravity="center_horizontal"
+        android:paddingTop="20dp">
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="@drawable/xicomby_logo_oficial"
+            android:importantForAccessibility="no" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Xicotepec de Juárez, Puebla"
+            android:textColor="@color/x_green"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:drawableStart="@drawable/x_pin"
+            android:drawablePadding="5dp"
+            android:drawableTint="@color/x_green" />
+        <TextView
+            style="@style/Xicomby.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Tu combi en Xicotepec,"
+            android:textSize="@dimen/acceso_titulo"
+            android:layout_marginTop="8dp"
+            android:includeFontPadding="false"
+            android:paddingBottom="0dp"
+            android:accessibilityHeading="true" />
+        <TextView
+            style="@style/Xicomby.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="siempre a la mano"
+            android:textColor="@color/x_green"
+            android:textSize="@dimen/acceso_titulo"
+            android:layout_marginTop="0dp"
+            android:includeFontPadding="false"
+            android:paddingBottom="0dp"
+            android:accessibilityHeading="false" />
+        <View
+            android:layout_width="104dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/x_trazo_ruta"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/x_linea_beneficios">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginTop="4dp">
+            android:minHeight="32dp"
+            android:gravity="center_vertical">
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/x_azulejo_rutas"
-                android:padding="5dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/x_estacion_chica"
+                android:padding="6dp"
                 android:src="@drawable/x_route"
                 android:importantForAccessibility="no"
-                app:tint="@color/x_cafetal" />
+                app:tint="@color/x_green" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Rutas, paradas y horarios de las combis"
-                android:textSize="13sp"
-                android:textColor="@color/x_white" />
+                android:textSize="14sp"
+                android:textColor="@color/x_ink" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginTop="4dp">
+            android:minHeight="32dp"
+            android:gravity="center_vertical">
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/x_azulejo_favoritas"
-                android:padding="5dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/x_estacion_chica"
+                android:padding="6dp"
                 android:src="@drawable/x_heart"
                 android:importantForAccessibility="no"
-                app:tint="@color/x_white" />
+                app:tint="@color/x_cereza" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Guarda tus rutas favoritas con un toque"
-                android:textSize="13sp"
-                android:textColor="@color/x_white" />
+                android:textSize="14sp"
+                android:textColor="@color/x_ink" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginTop="4dp">
+            android:minHeight="32dp"
+            android:gravity="center_vertical">
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/x_azulejo_perfil"
-                android:padding="5dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/x_estacion_chica"
+                android:padding="6dp"
                 android:src="@drawable/x_person"
                 android:importantForAccessibility="no"
-                app:tint="@color/x_white" />
+                app:tint="@color/x_terracota" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Consulta los datos de tu cuenta"
-                android:textSize="13sp"
-                android:textColor="@color/x_white" />
+                android:textSize="14sp"
+                android:textColor="@color/x_ink" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

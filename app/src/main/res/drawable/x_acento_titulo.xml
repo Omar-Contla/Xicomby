@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <size android:width="4dp" android:height="24dp" />
-    <solid android:color="@color/x_maiz" />
-    <corners android:radius="2dp" />
+<!-- Aro de estación antes del título: «estás aquí» en el plano de la ruta. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="14dp" android:height="14dp" />
+    <solid android:color="@color/x_white" />
+    <stroke android:width="3dp" android:color="@color/x_ink" />
 </shape>

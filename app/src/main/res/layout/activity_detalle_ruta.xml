@@ -21,10 +21,10 @@
             android:layout_height="48dp"
             android:src="@drawable/x_back"
             android:contentDescription="@string/rutas_regresar"
-            app:tint="@color/x_white" />
+            app:tint="@color/x_ink" />
         <ImageView
-            android:layout_width="37dp"
-            android:layout_height="37dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:src="@drawable/xicomby_logo_oficial"
             android:id="@+id/marcaInicio"
             android:contentDescription="Inicio de Xicomby" />
@@ -44,7 +44,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Menú de opciones"
             android:src="@drawable/x_menu"
-            app:tint="@color/x_white" />
+            app:tint="@color/x_ink" />
     </LinearLayout>
     <ScrollView
         android:layout_width="0dp"
@@ -61,129 +61,119 @@
             android:orientation="vertical"
             android:padding="16dp"
             android:focusableInTouchMode="true">
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/x_panel_hero"
-                android:clipToOutline="true">
-                <ImageView
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:foreground="@drawable/x_cielo_sierra"
-                    android:importantForAccessibility="no"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/sierra_camino_atardecer"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                android:orientation="vertical"
+                android:background="@drawable/x_card"
+                android:paddingStart="16dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="16dp">
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/lblClave"
+                        android:drawablePadding="6dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/x_route_sign"
+                        app:fontFamily="@font/big_shoulders_800"
+                        android:fontFamily="@font/big_shoulders_800"
+                        android:textColor="@color/x_white"
+                        android:textSize="22sp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="11dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="5dp" />
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+                    <ImageButton
+                        android:id="@+id/btnFavorito"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/x_favorito"
+                        android:src="@drawable/x_heart"
+                        android:contentDescription="Guardar en favoritas" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/lblRuta"
+                    style="@style/Xicomby.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textSize="24sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="15dp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical">
-                        <TextView
-                            android:id="@+id/lblClave"
-                            android:drawablePadding="6dp"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/x_route_sign"
-                            app:fontFamily="@font/big_shoulders_800"
-                            android:fontFamily="@font/big_shoulders_800"
-                            android:textColor="@color/x_white"
-                            android:textSize="20sp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:paddingTop="4dp"
-                            android:paddingBottom="5dp" />
-                        <Space
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
-                        <ImageButton
-                            android:id="@+id/btnFavorito"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:background="@drawable/x_favorito"
-                            android:src="@drawable/x_heart"
-                            android:contentDescription="Guardar en favoritas" />
-                    </LinearLayout>
+                    android:padding="0dp">
                     <TextView
-                        android:id="@+id/lblRuta"
-                        style="@style/Xicomby.Title"
-                        android:layout_width="match_parent"
+                        android:id="@+id/lblEstado"
+                        style="@style/Xicomby.Chip"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textColor="@color/x_white"
-                        android:textSize="32sp" />
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/x_outline_soft" />
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="0dp">
+                        android:orientation="horizontal"
+                        android:baselineAligned="false">
                         <TextView
-                            android:id="@+id/lblEstado"
-                            style="@style/Xicomby.Chip"
-                            android:layout_width="wrap_content"
+                            android:id="@+id/lblFrecuencia"
+                            style="@style/Xicomby.Body"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:backgroundTint="@color/x_dorado_suave"
-                            android:layout_marginTop="2dp"
-                            android:layout_marginBottom="9dp" />
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                            android:layout_weight="1"
+                            android:textColor="@color/x_ink"
+                            android:textStyle="bold"
+                            android:textSize="14sp"
+                            android:paddingBottom="0dp"
+                            android:drawableStart="@drawable/x_schedule"
+                            android:drawablePadding="8dp"
+                            android:drawableTint="@color/x_green"
+                            android:gravity="center_vertical"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:id="@+id/lblHorario"
+                            style="@style/Xicomby.Body"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:baselineAligned="false">
-                            <TextView
-                                android:id="@+id/lblFrecuencia"
-                                style="@style/Xicomby.Body"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textColor="@color/x_white"
-                                android:textSize="13sp"
-                                android:paddingBottom="0dp"
-                                android:drawableStart="@drawable/x_schedule"
-                                android:drawablePadding="8dp"
-                                android:drawableTint="@color/x_maiz"
-                                android:layout_marginEnd="8dp" />
-                            <TextView
-                                android:id="@+id/lblHorario"
-                                style="@style/Xicomby.Body"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textColor="@color/x_white"
-                                android:textSize="13sp"
-                                android:paddingBottom="0dp"
-                                android:drawableStart="@drawable/x_combi_letrero"
-                                android:drawablePadding="8dp"
-                                android:drawableTint="@color/x_maiz" />
-                        </LinearLayout>
+                            android:layout_weight="1"
+                            android:textColor="@color/x_ink"
+                            android:textSize="14sp"
+                            android:paddingBottom="0dp"
+                            android:drawableStart="@drawable/x_combi_letrero"
+                            android:drawablePadding="8dp"
+                            android:drawableTint="@color/x_green"
+                            android:gravity="center_vertical" />
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
             <FrameLayout
                 android:id="@+id/mapa"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/x_map_height"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/x_card"
+                android:background="@drawable/x_mapa_marco"
+                android:padding="1dp"
                 android:clipToOutline="true" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:baselineAligned="false"
-                android:layout_marginTop="6dp">
+                android:layout_marginTop="10dp">
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMapa"
                     android:layout_width="0dp"
@@ -234,6 +224,8 @@
                     android:id="@+id/listaParadas"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/x_linea_paradas"
                     android:orientation="vertical" />
             </LinearLayout>
         </LinearLayout>

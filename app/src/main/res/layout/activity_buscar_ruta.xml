@@ -22,10 +22,10 @@
             android:layout_height="48dp"
             android:contentDescription="@string/rutas_regresar"
             android:src="@drawable/x_back"
-            app:tint="@color/x_white" />
+            app:tint="@color/x_ink" />
         <ImageView
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:layout_marginEnd="9dp"
             android:src="@drawable/xicomby_logo_oficial"
             android:id="@+id/marcaInicio"
@@ -45,7 +45,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Menú de opciones"
             android:src="@drawable/x_menu"
-            app:tint="@color/x_white" />
+            app:tint="@color/x_ink" />
     </LinearLayout>
     <LinearLayout
         android:orientation="vertical"

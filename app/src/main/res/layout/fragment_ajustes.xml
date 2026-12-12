@@ -44,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/x_panel_hero"
+                android:background="@drawable/x_card"
                 android:padding="18dp">
                 <TextView
                     android:id="@+id/inicialesPerfil"
@@ -64,22 +64,22 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:layout_marginTop="10dp"
-                    android:textColor="@color/x_white" />
+                    android:layout_marginTop="12dp"
+                    android:paddingBottom="2dp" />
                 <TextView
                     android:id="@+id/correoPerfil"
                     style="@style/Xicomby.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/x_mint" />
+                    android:paddingBottom="4dp" />
                 <TextView
                     android:id="@+id/lblRol"
                     style="@style/Xicomby.Label"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="@color/x_dorado_suave" />
+                    android:paddingBottom="12dp" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFavoritos"
                     style="@style/Xicomby.Button.Outlined"
@@ -87,12 +87,11 @@
                     android:layout_height="wrap_content"
                     android:text="Tus rutas favoritas"
                     app:icon="@drawable/x_heart"
-                    android:textColor="@color/x_white"
                     app:strokeColor="@color/x_outline"
                     app:iconGravity="textStart"
                     app:iconSize="19dp"
                     app:iconPadding="7dp"
-                    app:iconTint="@color/x_maiz" />
+                    app:iconTint="@color/x_cereza" />
             </LinearLayout>
             <Space
                 android:layout_width="1dp"

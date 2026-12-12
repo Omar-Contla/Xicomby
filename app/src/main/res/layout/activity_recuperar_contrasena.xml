@@ -21,7 +21,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@drawable/x_back"
-            app:tint="@color/x_white"
+            app:tint="@color/x_ink"
             android:contentDescription="Regresar" />
         <TextView
             style="@style/Xicomby.TopTitle"

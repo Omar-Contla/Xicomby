@@ -32,14 +32,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Ruta" />
-            <Spinner
-                android:id="@+id/selectorRutas"
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="50dp"
-                android:backgroundTint="@color/x_green"
-                android:paddingStart="8dp"
-                android:contentDescription="Seleccionar ruta" />
+                android:background="@drawable/x_campo_normal">
+                <Spinner
+                    android:id="@+id/selectorRutas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="50dp"
+                    android:backgroundTint="@color/x_ink"
+                    android:paddingStart="8dp"
+                    android:contentDescription="Seleccionar ruta" />
+            </FrameLayout>
         </LinearLayout>
         <Space
             android:layout_width="1dp"

@@ -21,10 +21,10 @@
             android:layout_height="48dp"
             android:src="@drawable/x_back"
             android:contentDescription="@string/rutas_regresar"
-            app:tint="@color/x_white" />
+            app:tint="@color/x_ink" />
         <ImageView
-            android:layout_width="37dp"
-            android:layout_height="37dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:src="@drawable/xicomby_logo_oficial"
             android:id="@+id/marcaInicio"
             android:contentDescription="Inicio de Xicomby" />
@@ -44,7 +44,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Menú de opciones"
             android:src="@drawable/x_menu"
-            app:tint="@color/x_white" />
+            app:tint="@color/x_ink" />
     </LinearLayout>
     <include
         layout="@layout/lista_horarios"

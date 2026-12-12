@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Línea que une las tres estaciones de la pantalla de entrar (filas de 32dp, estaciones de 24dp). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="4dp"
+        android:gravity="left|fill_vertical"
+        android:left="10dp"
+        android:top="16dp"
+        android:bottom="16dp">
+        <shape>
+            <solid android:color="@color/x_maiz" />
+        </shape>
+    </item>
+</layer-list>

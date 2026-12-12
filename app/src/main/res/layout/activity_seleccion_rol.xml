@@ -21,7 +21,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@drawable/x_back"
-            app:tint="@color/x_white"
+            app:tint="@color/x_ink"
             android:contentDescription="Regresar" />
         <TextView
             style="@style/Xicomby.TopTitle"
@@ -69,7 +69,7 @@
                         android:layout_height="wrap_content"
                         android:text="Elige tu acceso"
                         android:textColor="@color/x_white"
-                        android:textSize="34sp"
+                        android:textSize="28sp"
                         android:accessibilityHeading="true"
                         android:paddingBottom="4dp" />
                     <TextView

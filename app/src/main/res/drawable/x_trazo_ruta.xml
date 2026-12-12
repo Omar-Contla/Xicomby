@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trazo corto de origen a destino: aro de salida, línea maíz y punto cereza de llegada. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="4dp"
+        android:gravity="center_vertical|fill_horizontal"
+        android:left="6dp"
+        android:right="6dp">
+        <shape>
+            <solid android:color="@color/x_maiz" />
+        </shape>
+    </item>
+    <item
+        android:width="12dp"
+        android:height="12dp"
+        android:gravity="left|center_vertical">
+        <shape android:shape="oval">
+            <solid android:color="@color/x_white" />
+            <stroke android:width="3dp" android:color="@color/x_ink" />
+        </shape>
+    </item>
+    <item
+        android:width="12dp"
+        android:height="12dp"
+        android:gravity="right|center_vertical">
+        <shape android:shape="oval">
+            <solid android:color="@color/x_cereza" />
+            <stroke android:width="3dp" android:color="@color/x_white" />
+        </shape>
+    </item>
+</layer-list>
