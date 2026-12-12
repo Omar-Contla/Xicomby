@@ -59,7 +59,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/x_map_height"
             android:background="@drawable/x_mapa_marco"
-            android:padding="1dp"
+            android:padding="3dp"
             android:clipToOutline="true" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnVerParadas"

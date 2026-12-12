@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Línea de metro detrás de las paradas. Pasa por el centro de los círculos de 28dp
-     (14dp desde la orilla) y va del centro de la primera fila al de la última (filas de 42dp). -->
+<!-- Línea de las paradas dibujada como la carretera del logo: asfalto verde cafetal con su raya maíz al
+     centro. Pasa por el centro de los círculos de 28dp (14dp desde la orilla) y va del centro de la
+     primera fila al de la última (filas de 42dp). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:width="6dp"
+        android:width="10dp"
         android:gravity="left|fill_vertical"
-        android:left="11dp"
+        android:left="9dp"
+        android:top="21dp"
+        android:bottom="21dp">
+        <shape>
+            <solid android:color="@color/x_cafetal" />
+        </shape>
+    </item>
+    <item
+        android:width="2dp"
+        android:gravity="left|fill_vertical"
+        android:left="13dp"
         android:top="21dp"
         android:bottom="21dp">
         <shape>
             <solid android:color="@color/x_maiz" />
-            <corners android:radius="3dp" />
         </shape>
     </item>
 </layer-list>

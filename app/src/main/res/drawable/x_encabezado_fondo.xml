@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Barra superior clara. La raya de abajo separa el encabezado del contenido, como en un plano impreso. -->
+<!-- Encabezado verde cafetal, como el de la página web. Abajo lleva la franja maíz que traen pintada
+     las combis de Xicotepec a lo largo de la carrocería. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape>
-            <solid android:color="@color/x_white" />
+            <solid android:color="@color/x_cafetal" />
         </shape>
     </item>
-    <item android:gravity="bottom" android:height="1dp">
+    <item android:gravity="bottom|fill_horizontal" android:height="4dp">
         <shape>
-            <solid android:color="@color/x_outline_soft" />
+            <solid android:color="@color/x_maiz" />
         </shape>
     </item>
 </layer-list>

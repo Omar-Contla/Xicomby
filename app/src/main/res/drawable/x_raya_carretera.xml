@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raya maíz discontinua del centro de la carretera (se estira a lo ancho del tramo). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="4dp"
+    android:viewportWidth="320"
+    android:viewportHeight="4">
+    <path
+        android:fillColor="@color/x_maiz"
+        android:pathData="M9,0h14v4h-14z M33,0h14v4h-14z M57,0h14v4h-14z M81,0h14v4h-14z M105,0h14v4h-14z M129,0h14v4h-14z M153,0h14v4h-14z M177,0h14v4h-14z M201,0h14v4h-14z M225,0h14v4h-14z M249,0h14v4h-14z M273,0h14v4h-14z M297,0h14v4h-14z" />
+</vector>

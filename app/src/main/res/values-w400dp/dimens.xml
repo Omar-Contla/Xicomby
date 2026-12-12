@@ -1,0 +1,5 @@
+<resources>
+    <!-- «Tu combi en Xicotepec,» mide unas 9.3 veces su tamaño; con 20 dp de margen a cada lado
+         cabe en una sola línea a 38sp desde 400 dp de ancho (Pixel 8). -->
+    <dimen name="acceso_titulo">38sp</dimen>
+</resources>

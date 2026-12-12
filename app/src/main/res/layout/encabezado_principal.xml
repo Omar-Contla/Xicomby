@@ -33,7 +33,10 @@
             android:background="@drawable/x_avatar"
             android:gravity="center"
             android:textColor="@color/x_cafetal"
-            android:textStyle="bold"
+            android:textSize="16sp"
+            app:fontFamily="@font/big_shoulders_900"
+            android:fontFamily="@font/big_shoulders_900"
+            android:includeFontPadding="false"
             android:importantForAccessibility="no" />
         <ImageButton
             android:id="@+id/accesoAjustesMenu"
@@ -49,5 +52,5 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Menú de opciones"
         android:src="@drawable/x_menu"
-        app:tint="@color/x_ink" />
+        app:tint="@color/x_white" />
 </LinearLayout>

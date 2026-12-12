@@ -1,4 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iniciales en círculo maíz con orilla blanca, como en la página web. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="@color/x_white" />
-    <stroke android:width="2dp" android:color="@color/x_maiz" />
+    <solid android:color="@color/x_maiz" />
+    <stroke android:width="2dp" android:color="@color/x_white" />
 </shape>

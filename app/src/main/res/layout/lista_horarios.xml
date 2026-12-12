@@ -59,6 +59,16 @@
                 android:id="@+id/lblClave"
                 android:drawablePadding="6dp"
                 style="@style/Xicomby.Chip"
+                android:backgroundTintMode="multiply"
+                app:fontFamily="@font/big_shoulders_800"
+                android:fontFamily="@font/big_shoulders_800"
+                android:textStyle="normal"
+                android:textSize="19sp"
+                android:letterSpacing="0.02"
+                android:paddingStart="9dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="7dp"
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content" />
             <TextView
@@ -66,7 +76,8 @@
                 style="@style/Xicomby.Section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="8dp"
+                android:textSize="26sp" />
             <TextView
                 android:id="@+id/lblEstado"
                 style="@style/Xicomby.Chip"

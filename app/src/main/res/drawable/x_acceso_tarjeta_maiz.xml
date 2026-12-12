@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de Entrar y Crear cuenta: blanca, con la franja maíz arriba como en la página web. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/x_maiz" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item android:top="8dp">
+        <shape>
+            <solid android:color="@color/x_white" />
+            <corners
+                android:topLeftRadius="0dp"
+                android:topRightRadius="0dp"
+                android:bottomLeftRadius="16dp"
+                android:bottomRightRadius="16dp" />
+        </shape>
+    </item>
+</layer-list>

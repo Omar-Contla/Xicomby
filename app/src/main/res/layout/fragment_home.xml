@@ -25,62 +25,80 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/encabezado">
+            <!-- Portada: verde cafetal como el encabezado, y abajo la sierra con la ruta y la Cruz Celestial.
+                 La tarjeta de búsqueda sube encima de la sierra. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingStart="@dimen/x_screen_inset"
-                android:paddingEnd="@dimen/x_screen_inset"
-                android:paddingTop="18dp"
-                android:paddingBottom="16dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Xicotepec de Juárez, Puebla"
-                    android:textColor="@color/x_green"
-                    android:textStyle="bold"
-                    android:textSize="13sp"
-                    android:layout_marginBottom="8dp"
-                    android:drawableStart="@drawable/x_pin"
-                    android:drawablePadding="5dp"
-                    android:drawableTint="@color/x_green"
-                    android:gravity="center_vertical" />
-                <TextView
-                    style="@style/Xicomby.Title"
+                android:background="@color/x_cafetal">
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Encuentra tu ruta,"
-                    android:paddingBottom="0dp"
-                    android:includeFontPadding="false"
-                    android:textSize="@dimen/x_home_title" />
-                <TextView
-                    style="@style/Xicomby.Title"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/x_screen_inset"
+                    android:paddingEnd="@dimen/x_screen_inset"
+                    android:paddingTop="20dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Xicotepec de Juárez, Puebla"
+                        android:textColor="@color/x_maiz"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:letterSpacing="0.02"
+                        android:layout_marginBottom="10dp"
+                        android:drawableStart="@drawable/x_pin"
+                        android:drawablePadding="5dp"
+                        android:drawableTint="@color/x_maiz"
+                        android:gravity="center_vertical" />
+                    <TextView
+                        style="@style/Xicomby.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Encuentra tu ruta,"
+                        android:textColor="@color/x_white"
+                        android:paddingBottom="0dp"
+                        android:includeFontPadding="false"
+                        android:textSize="@dimen/x_home_title" />
+                    <TextView
+                        style="@style/Xicomby.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="llega a tu destino"
+                        android:textColor="@color/x_maiz"
+                        android:includeFontPadding="false"
+                        android:textSize="@dimen/x_home_title"
+                        android:paddingBottom="0dp" />
+                    <View
+                        android:layout_width="104dp"
+                        android:layout_height="14dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/x_trazo_ruta"
+                        android:importantForAccessibility="no" />
+                    <TextView
+                        style="@style/Xicomby.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Consulta los recorridos, paradas y horarios del transporte colectivo antes de salir."
+                        android:textColor="@color/x_sobre_cafetal"
+                        android:paddingBottom="0dp"
+                        android:textSize="15sp" />
+                </LinearLayout>
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="llega a tu destino"
-                    android:textColor="@color/x_green"
-                    android:includeFontPadding="false"
-                    android:textSize="@dimen/x_home_title"
-                    android:paddingBottom="0dp" />
-                <View
-                    android:layout_width="104dp"
-                    android:layout_height="14dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/x_trazo_ruta"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/sierra_dia"
                     android:importantForAccessibility="no" />
-                <TextView
-                    style="@style/Xicomby.Body"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Consulta los recorridos, paradas y horarios del transporte colectivo antes de salir."
-                    android:paddingBottom="0dp"
-                    android:textSize="14sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:layout_marginTop="-38dp"
                 android:paddingStart="@dimen/x_screen_inset"
                 android:paddingEnd="@dimen/x_screen_inset"
                 android:paddingBottom="20dp">
@@ -117,7 +135,8 @@
                     android:orientation="vertical"
                     android:background="@drawable/x_card"
                     android:clipToOutline="true"
-                    android:layout_marginTop="10dp">
+                    android:paddingBottom="3dp"
+                    android:layout_marginTop="12dp">
                     <FrameLayout
                         android:id="@+id/mapaInicio"
                         android:layout_width="match_parent"
@@ -263,9 +282,9 @@
                     style="@style/Xicomby.Section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="18dp"
                     android:paddingBottom="0dp"
-                    android:textSize="22sp" />
+                    android:textSize="32sp" />
                 <TextView
                     android:id="@+id/lblFechaInicio"
                     style="@style/Xicomby.Body"
@@ -298,7 +317,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/x_terracota"
-                            android:textSize="30sp"
+                            android:textSize="40sp"
                             android:text="0"
                             app:fontFamily="@font/big_shoulders_800"
                             android:fontFamily="@font/big_shoulders_800"
@@ -335,7 +354,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/x_green"
-                            android:textSize="30sp"
+                            android:textSize="40sp"
                             android:text="0"
                             app:fontFamily="@font/big_shoulders_800"
                             android:fontFamily="@font/big_shoulders_800"
@@ -372,7 +391,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/x_cereza"
-                            android:textSize="30sp"
+                            android:textSize="40sp"
                             android:text="0"
                             app:fontFamily="@font/big_shoulders_800"
                             android:fontFamily="@font/big_shoulders_800"

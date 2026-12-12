@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="x_cream">#F3F5EF</color>
+    <!-- Fondo: la misma neblina de la página web, para que la sierra de Inicio se funda con la pantalla. -->
+    <color name="x_cream">#EEF3EF</color>
     <color name="x_white">#FFFFFF</color>
     <color name="x_green">#166447</color>
     <color name="x_green_soft">#165C39</color>
@@ -22,4 +23,12 @@
     <color name="x_dorado_suave">#FFF1CD</color>
     <color name="x_talavera_suave">#E9F0FA</color>
     <color name="x_tinta_noche">#0A2831</color>
+    <!-- Texto claro sobre el verde cafetal (el mismo de los enlaces del encabezado web). -->
+    <color name="x_sobre_cafetal">#CFE0D5</color>
+    <!-- Canto de las tarjetas: la orilla de abajo, un poco más oscura, como de azulejo. -->
+    <color name="x_canto">#C5D6C9</color>
+    <color name="x_linea_tarjeta">#D3E1D6</color>
+    <!-- Gris del canto del letrero de ruta: se multiplica por el color de cada ruta. -->
+    <color name="x_canto_letrero">#5C5C5C</color>
+    <color name="x_vacio_borde">#9FBDA9</color>
 </resources>

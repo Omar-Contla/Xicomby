@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de cada pestaña de la barra inferior: la activa lleva arriba una marca maíz,
+     como la estación "usted está aquí" de un plano del metro. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:gravity="top|center_horizontal" android:width="30dp" android:height="4dp">
+                <shape>
+                    <solid android:color="@color/x_maiz" />
+                    <corners android:bottomLeftRadius="3dp" android:bottomRightRadius="3dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

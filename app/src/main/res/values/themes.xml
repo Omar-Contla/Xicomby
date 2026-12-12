@@ -24,15 +24,20 @@
 
     <style name="Xicomby" />
 
-    <!-- Tipografía del diseño Sierra Norte, incluida en la app. -->
-    <style name="Xicomby.Title"><item name="fontFamily">@font/figtree</item><item name="android:fontFamily">@font/figtree</item><item name="android:textStyle">bold</item><item name="android:textSize">28sp</item><item name="android:letterSpacing">-0.02</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">4dp</item></style>
-    <style name="Xicomby.Section"><item name="fontFamily">@font/figtree</item><item name="android:fontFamily">@font/figtree</item><item name="android:textStyle">bold</item><item name="android:textSize">19sp</item><item name="android:letterSpacing">-0.01</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">6dp</item></style>
-    <style name="Xicomby.Label"><item name="android:textSize">12sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_terracota</item><item name="android:letterSpacing">0.08</item><item name="android:paddingBottom">6dp</item></style>
+    <!-- Tipografía del diseño Sierra Norte, incluida en la app.
+         Títulos con Big Shoulders, la letra angosta de los letreros (la misma de la página web);
+         el texto corrido sigue en Figtree para que se lea bien. Big Shoulders ya viene gruesa,
+         por eso va sin textStyle bold (si no, Android la engruesa de más). -->
+    <style name="Xicomby.Title"><item name="fontFamily">@font/big_shoulders_900</item><item name="android:fontFamily">@font/big_shoulders_900</item><item name="android:textStyle">normal</item><item name="android:textSize">34sp</item><item name="android:letterSpacing">0.01</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">2dp</item></style>
+    <style name="Xicomby.Section"><item name="fontFamily">@font/big_shoulders_800</item><item name="android:fontFamily">@font/big_shoulders_800</item><item name="android:textStyle">normal</item><item name="android:textSize">23sp</item><item name="android:letterSpacing">0.01</item><item name="android:textColor">@color/x_ink</item><item name="android:paddingBottom">6dp</item></style>
+    <style name="Xicomby.Label"><item name="android:textSize">12sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_terracota</item><item name="android:letterSpacing">0.1</item><item name="android:textAllCaps">true</item><item name="android:paddingBottom">6dp</item></style>
     <style name="Xicomby.Body"><item name="android:textSize">15sp</item><item name="android:textColor">@color/x_muted</item><item name="android:lineSpacingExtra">3dp</item><item name="android:paddingBottom">8dp</item></style>
     <style name="Xicomby.Field" parent="Widget.AppCompat.EditText"><item name="android:background">@drawable/x_campo</item><item name="android:paddingStart">14dp</item><item name="android:paddingEnd">14dp</item><item name="android:paddingTop">13dp</item><item name="android:paddingBottom">13dp</item><item name="android:minHeight">50dp</item><item name="android:layout_marginBottom">12dp</item><item name="android:textSize">16sp</item><item name="android:textColor">@color/x_ink</item><item name="android:textColorHint">@color/x_muted</item></style>
 
     <!-- Contenedores -->
-    <style name="Xicomby.TopBar"><item name="android:background">@drawable/x_encabezado_fondo</item><item name="android:paddingStart">10dp</item><item name="android:paddingEnd">8dp</item><item name="android:gravity">center_vertical</item></style>
+    <!-- Encabezado verde cafetal, como el de la página web, con la franja maíz de las combis abajo
+         (la franja mide 4dp, por eso el relleno de abajo). -->
+    <style name="Xicomby.TopBar"><item name="android:background">@drawable/x_encabezado_fondo</item><item name="android:paddingStart">10dp</item><item name="android:paddingEnd">8dp</item><item name="android:paddingBottom">4dp</item><item name="android:gravity">center_vertical</item></style>
     <style name="Xicomby.BackButton"><item name="android:background">?attr/selectableItemBackgroundBorderless</item><item name="android:padding">12dp</item><item name="android:layout_marginEnd">4dp</item><item name="android:scaleType">centerInside</item></style>
     <style name="Xicomby.Chip"><item name="android:background">@drawable/x_mint</item><item name="android:paddingStart">9dp</item><item name="android:paddingEnd">9dp</item><item name="android:paddingTop">4dp</item><item name="android:paddingBottom">4dp</item><item name="android:textSize">12sp</item><item name="android:textStyle">bold</item><item name="android:textColor">@color/x_on_mint</item></style>
 
@@ -56,13 +61,16 @@
         <item name="itemTextAppearanceActive">@style/Xicomby.NavLabel.Active</item>
         <item name="itemTextAppearanceInactive">@style/Xicomby.NavLabel</item>
         <item name="itemActiveIndicatorStyle">@style/Xicomby.NavIndicator</item>
+        <!-- La pestaña activa lleva arriba una marca maíz, como la estación donde estás en un plano del metro. -->
+        <item name="itemBackground">@drawable/x_nav_item</item>
         <item name="itemHorizontalTranslationEnabled">false</item>
         <item name="labelVisibilityMode">labeled</item>
     </style>
     <style name="Xicomby.TopTitle" parent="Xicomby.Section">
-        <item name="android:textColor">@color/x_ink</item>
+        <item name="android:textColor">@color/x_white</item>
         <item name="android:paddingBottom">0dp</item>
-        <item name="android:textSize">18sp</item>
+        <item name="android:textSize">23sp</item>
+        <item name="android:letterSpacing">0.02</item>
     </style>
     <style name="Xicomby.FormLabel" parent="Xicomby">
         <item name="android:textColor">@color/x_ink</item>
@@ -86,11 +94,14 @@
     </style>
     <style name="Xicomby.PageTitle" parent="Xicomby.Title">
         <item name="android:accessibilityHeading">true</item>
-        <item name="android:textSize">26sp</item>
-        <item name="android:paddingBottom">2dp</item>
+        <item name="fontFamily">@font/big_shoulders_800</item>
+        <item name="android:fontFamily">@font/big_shoulders_800</item>
+        <item name="android:textColor">@color/x_cafetal</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:paddingBottom">0dp</item>
     </style>
     <style name="Xicomby.FormTitle" parent="Xicomby.PageTitle">
-        <item name="android:textSize">24sp</item>
+        <item name="android:textSize">31sp</item>
         <item name="android:paddingBottom">12dp</item>
     </style>
     <style name="Xicomby.Field.Search" parent="Xicomby.Field">
@@ -107,8 +118,9 @@
         <item name="android:insetLeft">0dp</item>
         <item name="android:insetRight">0dp</item>
     </style>
+    <!-- Estado vacío con orilla punteada, como un recorte pendiente (igual que en la página web). -->
     <style name="Xicomby.Empty" parent="Xicomby.Body">
-        <item name="android:background">@drawable/x_card</item>
+        <item name="android:background">@drawable/x_vacio</item>
         <item name="android:padding">14dp</item>
         <item name="android:drawablePadding">10dp</item>
         <item name="android:drawableTint">@color/x_muted</item>

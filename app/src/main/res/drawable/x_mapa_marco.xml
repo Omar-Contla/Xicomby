@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Marco del mapa como en la página web (.map-view): fondo verde claro, borde fino y esquinas suaves.
-     El mapa va 1dp hacia dentro para que se vea el borde. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/x_mint" />
-    <corners android:radius="10dp" />
-    <stroke android:width="1dp" android:color="@color/x_outline" />
-</shape>
+<!-- Marco del mapa como un plano enmarcado: orilla verde cafetal de 3dp y fondo verde claro mientras
+     carga. El mapa va 3dp hacia dentro (padding del layout) para que se vea el marco. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/x_cafetal" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:top="3dp" android:bottom="3dp" android:left="3dp" android:right="3dp">
+        <shape>
+            <solid android:color="@color/x_mint" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+</layer-list>

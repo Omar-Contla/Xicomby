@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Entrar: noche en la sierra arriba (como la bienvenida de la página web) y la tarjeta blanca con
+     la franja maíz, que sube un poco sobre los cerros. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/x_white">
+    android:background="@color/x_noche">
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@drawable/x_acceso_fondo"
+        android:background="@color/x_cafetal"
         android:fillViewport="true"
         android:id="@+id/contenido"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,49 +27,61 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:background="@color/x_noche"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
-                android:paddingTop="16dp"
-                android:paddingBottom="12dp">
+                android:paddingTop="16dp">
                 <include
                     layout="@layout/acceso_marca" />
-                <Space
-                    android:layout_width="1dp"
-                    android:layout_height="12dp" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:background="@drawable/x_acceso_tarjeta"
-                    android:paddingTop="10dp">
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginBottom="18dp"
-                        android:background="@color/x_outline_soft" />
-                    <TextView
-                        style="@style/Xicomby.Section"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Entra a tu cuenta"
-                        android:layout_marginBottom="8dp" />
-                    <include
-                        layout="@layout/campos_acceso" />
-                </LinearLayout>
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAccesoAdmin"
-                    style="@style/Xicomby.Button.Text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Acceso para administradores"
-                    android:textColor="@color/x_muted"
-                    android:layout_marginTop="8dp"
-                    app:icon="@drawable/x_person"
-                    app:iconTint="@color/x_muted"
-                    app:iconGravity="textStart"
-                    app:iconSize="19dp"
-                    app:iconPadding="7dp" />
             </LinearLayout>
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:scaleType="fitXY"
+                android:background="@color/x_noche"
+                android:src="@drawable/sierra_noche"
+                android:importantForAccessibility="no" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="-56dp"
+                android:background="@drawable/x_acceso_tarjeta_maiz"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="24dp"
+                android:paddingBottom="10dp">
+                <TextView
+                    style="@style/Xicomby.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Entra a tu cuenta"
+                    android:textSize="28sp"
+                    android:textColor="@color/x_cafetal"
+                    android:layout_marginBottom="8dp" />
+                <include
+                    layout="@layout/campos_acceso" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAccesoAdmin"
+                style="@style/Xicomby.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Acceso para administradores"
+                android:textColor="@color/x_sobre_cafetal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="14dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                app:rippleColor="@color/x_sobre_cafetal"
+                app:icon="@drawable/x_person"
+                app:iconTint="@color/x_maiz"
+                app:iconGravity="textStart"
+                app:iconSize="19dp"
+                app:iconPadding="7dp" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

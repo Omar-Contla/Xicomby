@@ -21,7 +21,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@drawable/x_back"
-            app:tint="@color/x_ink"
+            app:tint="@color/x_white"
             android:contentDescription="Regresar" />
         <ImageView
             android:layout_width="30dp"
@@ -45,7 +45,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Menú de opciones"
             android:src="@drawable/x_menu"
-            app:tint="@color/x_ink" />
+            app:tint="@color/x_white" />
     </LinearLayout>
     <ScrollView
         android:layout_width="0dp"

@@ -1,4 +1,18 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/x_green" />
-    <corners android:radius="5dp" />
-</shape>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Letrero de ruta como placa de parabrisas: cara lisa y un canto de 3dp abajo.
+     El código le pone el color de cada ruta; con backgroundTintMode="multiply" en el layout,
+     la cara blanca toma ese color y el canto gris queda del mismo color pero más oscuro. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/x_canto_letrero" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+    <item android:bottom="3dp">
+        <shape>
+            <solid android:color="@color/x_white" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+</layer-list>
